@@ -1,0 +1,28 @@
+{
+  "models": [
+    "REPLACE_WITH_MODEL_A",
+    "REPLACE_WITH_MODEL_B"
+  ],
+  "language": "kotlin",
+  "n": 2,
+  "k": 2,
+  "repairs": 1,
+  "timeout": 3,
+  "budget": {
+    "max_calls": 248,
+    "max_tokens": 10000000,
+    "max_usd": "0",
+    "reserve_input_tokens": 32768,
+    "max_output_tokens": 4096,
+    "rates_per_million": {
+      "REPLACE_WITH_MODEL_A": {
+        "input": "0",
+        "output": "0"
+      },
+      "REPLACE_WITH_MODEL_B": {
+        "input": "0",
+        "output": "0"
+      }
+    }
+  }
+}

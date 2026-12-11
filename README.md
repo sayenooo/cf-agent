@@ -2,7 +2,7 @@
 
 Independent competitive programming practice assistant. Local web dashboard and Python CLI for public Codeforces profile analytics, statement retrieval, AI candidate generation, and isolated C++, Kotlin and Python sample and differential checks.
 
-## Web dashboard (v0.6)
+## Web dashboard (v0.8)
 
 After cloning the repository and installing requirements, start the local server:
 
@@ -74,7 +74,7 @@ python -m cf_agent.repair run runs/4A-repair --practice --language kotlin --coun
 
 Prepare and model-based repair require OPENAI_API_KEY and OPENAI_MODEL. The repair budget is capped at five revisions. Each attempt preserves source, diagnostics, counterexamples and summary. Shrinking tries smaller valid inputs, recalculates the oracle answer, and rechecks the same failure class. Reduced inputs are added to regression tests. Infrastructure and oracle errors stop the loop. Compilation failures can trigger repair. The generated validator and oracle are fallible; human review is mandatory. No guarantee of minimality, global correctness or judge acceptance. Do not use on active or virtual contests.
 
-## Agent benchmark (v0.8)
+## Agent benchmark (v0.9)
 
 The bundled practice-v1 manifest contains three historical beginner problems (4A, 71A, 231A), paraphrased statements and disjoint development/holdout cases. Docker fixture mode exercises the evaluation pipeline without API credentials:
 
@@ -85,7 +85,7 @@ python -m cf_agent.benchmark --mode fixture --out runs/benchmark-fixture
 For actual model evaluation, set OPENAI_API_KEY and OPENAI_MODEL locally, and run only as independent practice:
 
 ```powershell
-python -m cf_agent.benchmark --mode live --practice --language kotlin --n 5 --k 3 --repairs 2 --out runs/benchmark-live
+python -m cf_agent.study --plan benchmarks/study.local.json
 ```
 
 Each initial candidate is an independent request; repair decisions use only development failures. Holdout results are never sent to the model. Metrics use the combinatorial Pass@k estimator, initial compilation rate, conditional repair success, final holdout pass rate, latency and API-reported token counts. Missing usage is null; fixture scores are not AI performance. The report and individual trials are saved as JSON/Markdown, with the manifest hash and experiment settings. Infrastructure/model errors mark the experiment incomplete instead of silently counting as wrong answers. The output directory must not already exist. Public historical tasks may be memorized, local tests are finite, and three beginner tasks cannot support broad capability claims.
@@ -95,11 +95,22 @@ Each initial candidate is an independent request; repair decisions use only deve
 practice_v2.json contains 31 historical practice tasks across 12 curated algorithmic categories, with local foundation/intermediate difficulty labels (not Codeforces ratings). It contains authored finite tests, not judge tests. The three-task v1 remains the deterministic fixture. Run the extended model evaluation only after reviewing the manifest:
 
 ```powershell
-python -m cf_agent.benchmark --manifest benchmarks/practice_v2.json --mode live --practice --language kotlin --n 2 --k 2 --repairs 1 --out runs/benchmarks/live-v2
+python -m cf_agent.study --plan benchmarks/study.local.json --manifest benchmarks/practice_v2.json
 python -m cf_agent.benchmark --mode fixture --out runs/benchmarks/fixture-v1
 ```
 
 The dashboard's Benchmark laboratory reads completed results from runs/benchmarks. It never triggers paid requests. Each run saves ablation.json and a manifest copy. Paired analysis compares initial holdout vs final holdout of identical candidates, reports gains/regressions, additional model calls/tokens/latency, and splits by topic and difficulty. This evaluates the repair policy with development feedback, not the marginal value of all agents or a randomized controlled experiment. Public tasks can be memorized.
+
+### Budget-controlled model comparison (v0.9)
+
+Copy benchmarks/study.example.json to benchmarks/study.local.json. Replace placeholder model IDs and supply current standard input/output prices per million tokens from your provider, a positive USD limit and token/request limits. The example intentionally cannot execute with zero rates. Preview is free and makes no API requests. Only execute once the maximum reservation fits and you have reviewed the plan:
+
+```powershell
+python -m cf_agent.study --plan benchmarks/study.local.json
+python -m cf_agent.study --plan benchmarks/study.local.json --execute --practice --out runs/studies/live-v1
+```
+
+The study verifies completed contests, uses identical trial grids, interleaves models with a fixed seed and reserves budget before every request. Calls are capped, SDK retries disabled, unknown usage retains its reservation and stops evaluation. Input reservation is a heuristic checked against request bytes plus margin, not a provider token guarantee; estimated USD is not a hard external billing limit. Rate assumptions, journal, manifest hash, raw trials and complete comparison are saved. Incomplete studies are marked and not ranked. Confidence intervals use a 95% task-cluster percentile bootstrap (5000 replicates, fixed seed); paired differences resample the same tasks. Small or degenerate samples are flagged. No live model evaluation has been run. The old unbudgeted benchmark live command now directs users to study; fixture mode remains unchanged.
 
 ## Scope and development
 
