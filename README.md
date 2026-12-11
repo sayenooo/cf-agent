@@ -80,3 +80,7 @@ The second command makes paid API calls. It requires the entire worst-case reser
 ## Status
 
 v1.0.0-rc.1 is a release candidate, not production-ready software. Local evaluation is not an Accepted verdict. Historical problems may have appeared in model training. The Docker runner is not a hardened security boundary; review code and use an isolated disposable environment. No live model experiment has been executed. Do not use during active or virtual contests.
+
+## Night agent (no Docker required)
+
+Open Night agent in the dashboard. Select up to 31 bundled historical tasks, language, API model and current input/output rates per million tokens. Set a USD reservation limit, provide the key locally if not already configured, confirm independent practice and authorize paid calls. Start the queue. Closing the browser does not stop it; keep the CF-Agent server running. On Windows it requests sleep inhibition while the worker runs; shutdown, lid sleep, and server exit still interrupt it. No automatic resume after interruption, no retries, no automatic submissions or candidate execution. Generated code, explanation and budget journal are stored under runs/night; view the latest report from the UI. Keys are not written to disk. Each draft is explicitly untested. To test it, review manually and use WSL sample checks or use the Docker backend. The curated dataset is finite and the queue skips already drafted tasks in the same language.

@@ -15,6 +15,7 @@ from .storage import Store
 from .ablation import list_reports, list_studies
 from .testing import check_samples, MAX_CASES, TestingError, CompilationError
 from .wsl_runner import diagnose, trusted_runner
+from .night import NightQueue
 
 STATIC = Path(__file__).with_name("web")
 ASSETS = ("oracle", "generator", "validator")
@@ -56,6 +57,7 @@ class Workspace:
         self.lock = threading.Lock()
         self.language = "kotlin"
         self.model = os.getenv("OPENAI_MODEL", "")
+        self.night = NightQueue(self.root.parent/"night")
 
     def current(self):
         if self.directory is None:
@@ -89,6 +91,10 @@ class Workspace:
             self.lock.release()
 
     def perform(self, action, data):
+        if action=="night-start": return self.night.start(data)
+        if action=="night-status": return self.night.status()
+        if action=="night-stop": return self.night.stop()
+        if action=="night-result": return self.night.result(data.get("task"))
         if action=="diagnostics":
             return diagnose()
         if action=="benchmarks":
@@ -290,7 +296,7 @@ class Handler(BaseHTTPRequestHandler):
             size=int(self.headers.get("Content-Length","0"))
             if not 0<size<=LIMIT:
                 return self.reply(413,{"error":"Invalid request size"})
-            if self.path not in {"/api/"+a for a in ("load","solve","samples","prepare","review","repair","training","sessions","restore","save-draft","runs","execution","benchmarks","diagnostics")}:
+            if self.path not in {"/api/"+a for a in ("load","solve","samples","prepare","review","repair","training","sessions","restore","save-draft","runs","execution","benchmarks","diagnostics","night-start","night-status","night-stop","night-result")}:
                 return self.reply(404,{"error":"Not found"})
             data=json.loads(self.rfile.read(size))
             result=self.server.workspace.dispatch(self.path[5:],data)

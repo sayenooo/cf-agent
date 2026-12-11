@@ -245,3 +245,37 @@ $("diagnose").onclick=async()=>{
   text("environmentNote",["Docker: "+(d.docker?"ready":"not ready"),"WSL/Python: "+(d.wsl&&d.python?"ready":"not ready"),"C++: "+(d.cpp?"ready":"install g++"),"Kotlin: "+(d.kotlin?"ready":"install Kotlin/JDK")].join(" · "));
   if(!d.docker&&d.wsl){$("backend").value="wsl";$("backend").onchange();if(d.cpp&&!d.kotlin){$("language").value="cpp";$("language").onchange()}}
 };
+
+let nightActive=false;
+function paintNight(s){
+  nightActive=["running","stopping"].includes(s.status);
+  text("nightState",s.status);
+  text("nightProgress",(s.results||[]).length+"/"+(s.total||0)+" drafts · "+(s.current?"Current: "+s.current+" · ":"")+(s.budget?"Estimated USD "+s.budget.estimated_usd+" · ":"")+(s.error||"")+" Drafts are NOT tested or accepted.");
+  $("nightStart").disabled=nightActive;
+  $("nightStop").disabled=!nightActive||s.status==="stopping";
+  const host=$("nightResults");host.replaceChildren();
+  for(const r of (s.results||[])){
+    const row=el("div",undefined,"practice-row"),left=el("div");
+    left.append(el("strong",r.task+" · UNTESTED DRAFT"),el("p",r.url,"muted"));
+    const button=el("button","View solution","secondary");
+    button.onclick=async()=>{const sol=await call("night-result",{task:r.task});if(sol){$("nightDetail").hidden=false;text("nightDetail",sol.explanation+"\n\nProof\n"+sol.proof+"\n\nComplexity\n"+sol.complexity+"\n\n"+sol.code)}};
+    row.append(left,button);host.append(row)
+  }
+}
+$("nightStart").onclick=async()=>{
+  const data={count:Number($("nightCount").value),language:$("nightLanguage").value,model:$("nightModel").value.trim(),
+    max_usd:$("nightBudget").value,input_rate:$("nightInputRate").value,output_rate:$("nightOutputRate").value,
+    api_key:$("nightKey").value,practice:$("nightPractice").checked,authorize_paid:$("nightPaid").checked};
+  $("nightKey").value="";$("nightPaid").checked=false;
+  const s=await call("night-start",data);if(s)paintNight(s)
+};
+$("nightStop").onclick=async()=>{const s=await call("night-stop",{});if(s)paintNight(s)};
+async function refreshNight(){
+  if(!token||busy)return;
+  try{
+    const r=await fetch("/api/night-status",{method:"POST",headers:{"Content-Type":"application/json","X-CF-Token":token},body:"{}"});
+    if(r.ok)paintNight(await r.json())
+  }catch(e){}
+}
+$("nightRefresh").onclick=refreshNight;
+setInterval(refreshNight,5000);
