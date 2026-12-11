@@ -1,0 +1,99 @@
+name: Cloud practice agent
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "fixture = free scripted demonstration; live = paid API"
+        type: choice
+        options: [fixture, live]
+        default: fixture
+      count:
+        description: "Number of historical tasks (fixture always 3)"
+        type: number
+        default: 3
+      offset:
+        description: "Task offset in curated manifest (0–30)"
+        type: number
+        default: 0
+      language:
+        type: choice
+        options: [cpp, kotlin]
+        default: cpp
+      repairs:
+        description: "Maximum repairs per task (0–2; fixture always 1)"
+        type: number
+        default: 1
+      max_usd:
+        description: "Estimated USD limit for this run (live only)"
+        type: string
+        default: "0"
+      input_rate:
+        description: "Current input USD per million tokens (live only)"
+        type: string
+        default: "0"
+      output_rate:
+        description: "Current output USD per million tokens (live only)"
+        type: string
+        default: "0"
+      confirm_paid_practice:
+        description: "Authorize paid API calls for independent practice only"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: cf-cloud-practice
+  cancel-in-progress: false
+jobs:
+  practice:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install optional model SDK
+        if: inputs.mode == 'live'
+        run: python -m pip install -r requirements.txt
+      - name: Build isolated testing image
+        run: docker build -f Dockerfile.testing -t cf-agent-testing:0.2 .
+      - name: Offline demonstration (no API calls)
+        if: inputs.mode == 'fixture'
+        run: python -m cf_agent.cloud_practice --mode fixture --out runs/cloud
+      - name: Verify scripted demonstration
+        if: inputs.mode == 'fixture'
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          m=json.loads(Path("runs/cloud/metrics.json").read_text())
+          assert m["tasks"]==3 and m["initial_holdout_pass"]==0 and m["final_holdout_pass"]==3, m
+          PY
+      - name: Live independent practice
+        if: inputs.mode == 'live' && inputs.confirm_paid_practice
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          TASK_COUNT: ${{ inputs.count }}
+          TASK_OFFSET: ${{ inputs.offset }}
+          LANGUAGE: ${{ inputs.language }}
+          REPAIRS: ${{ inputs.repairs }}
+          MAX_USD: ${{ inputs.max_usd }}
+          INPUT_RATE: ${{ inputs.input_rate }}
+          OUTPUT_RATE: ${{ inputs.output_rate }}
+        run: |
+          python -m cf_agent.cloud_practice --mode live --practice --authorize-paid --count "$TASK_COUNT" --offset "$TASK_OFFSET" --language "$LANGUAGE" --repairs "$REPAIRS" --max-usd "$MAX_USD" --input-rate "$INPUT_RATE" --output-rate "$OUTPUT_RATE" --out runs/cloud
+      - name: Reject unconfirmed live run
+        if: inputs.mode == 'live' && !inputs.confirm_paid_practice
+        run: exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cloud-practice-report
+          path: runs/cloud
+          retention-days: 7
+          if-no-files-found: ignore
