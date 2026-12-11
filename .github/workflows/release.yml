@@ -1,0 +1,25 @@
+name: Publish release candidate
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require successful CI on this exact revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_SHA: ${{ github.sha }}
+        run: |
+          set -eu
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$RELEASE_SHA&status=success&per_page=30" --jq '.workflow_runs | length' | grep -Eq '^[1-9][0-9]*$'
+      - name: Publish prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_SHA: ${{ github.sha }}
+        run: |
+          gh release create v1.0.0-rc.1 --target "$RELEASE_SHA" --title "CF-Agent v1.0.0-rc.1 — Research & Practice Studio" --notes-file docs/RELEASE_NOTES.md --prerelease

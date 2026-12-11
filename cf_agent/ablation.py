@@ -66,3 +66,30 @@ def list_reports(root):
             continue
         if len(reports)>=30: break
     return reports
+
+
+def list_studies(root):
+    """Read completed v0.9 studies, never start a model request."""
+    root=Path(root)
+    if not root.is_dir():
+        return []
+    items=[]
+    for d in sorted(root.iterdir(),key=lambda p:p.name,reverse=True):
+        if not d.is_dir() or d.is_symlink() or (d/"incomplete.json").exists():
+            continue
+        try:
+            p=d/"comparison.json"
+            if p.is_symlink() or p.stat().st_size>8*1024*1024:
+                continue
+            data=json.loads(p.read_text(encoding="utf-8"))
+            models=data["models"]
+            if not isinstance(models,dict) or not 1<=len(models)<=5:
+                continue
+            if any(not isinstance(v["confidence"],dict) or not isinstance(v["metrics"],dict) for v in models.values()):
+                continue
+            items.append({"id":d.name,"models":models,"comparisons":data["comparisons"],"budget":data["budget"]})
+        except (OSError,ValueError,TypeError,KeyError,AttributeError):
+            continue
+        if len(items)>=20:
+            break
+    return items

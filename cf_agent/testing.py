@@ -41,7 +41,7 @@ def run_batch(source, inputs, timeout=3.0, image=IMAGE):
                           "source": source.read_text(encoding="utf-8"),
                           "inputs": inputs, "timeout": timeout})
     cmd = ["docker", "run", "--rm", "-i", "--name", name, "--pull=never",
-           "--network=none", "--read-only", "--cap-drop=ALL", "--security-opt=no-new-privileges",
+           "--network=none", "--read-only", "--init", "--ipc=private", "--cap-drop=ALL", "--security-opt=no-new-privileges",
            "--pids-limit=128", "--memory=1536m", "--memory-swap=1536m", "--cpus=1",
            "--user=65534:65534", "--tmpfs", "/tmp:rw,exec,nosuid,nodev,size=256m",
            image]

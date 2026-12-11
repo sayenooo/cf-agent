@@ -208,8 +208,31 @@ function showBenchmark(index){
 }
 $("refreshBench").onclick=async()=>{
   const r=await call("benchmarks",{});if(!r)return;
-  benchmarkReports=r.reports;$("benchSelect").replaceChildren();
+  renderStudies(r.studies||[]);benchmarkReports=r.reports;$("benchSelect").replaceChildren();
   if(!r.reports.length){$("benchSelect").append(el("option","No completed reports"));text("benchNote","No completed benchmark reports under runs/benchmarks.");for(const id of ["benchP1","benchPk","benchFinal","benchDelta"])text(id,"—");for(const id of ["benchPair","benchTopics","benchDifficulty","benchCost"])$(id).replaceChildren();return}
   r.reports.forEach((x,i)=>{const o=el("option",x.id+" · "+x.config.mode);o.value=i;$("benchSelect").append(o)});showBenchmark(0)
 };
 $("benchSelect").onchange=()=>showBenchmark(Number($("benchSelect").value));
+
+function renderStudies(studies){
+  const host=$("modelStudies");host.replaceChildren();
+  if(!studies.length){host.append(el("p","No completed live model studies. Run the budget-controlled CLI to collect evidence.","muted"));return}
+  for(const s of studies){
+    const details=el("details"),summary=el("summary",s.id+" · "+Object.keys(s.models).length+" models");
+    details.append(summary);
+    for(const [model,r] of Object.entries(s.models)){
+      const group=el("div",undefined,"topic-row");group.append(el("strong",model));
+      for(const [k,v] of Object.entries(r.confidence)){
+        const label=k.replaceAll("_"," ");
+        const bounds=v.low===null?"CI unavailable":pct(v.low)+" to "+pct(v.high)+(v.degenerate?" (degenerate)":"");
+        group.append(el("small",label+": "+pct(v.estimate)+" · "+bounds))
+      }
+      details.append(group)
+    }
+    details.append(el("p","Accounted calls: "+s.budget.calls+" · estimated USD: "+s.budget.estimated_usd,"muted"));
+    for(const c of s.comparisons){
+      const v=c.confidence.final_pass;details.append(el("p",c.second+" − "+c.first+" final pass: "+pct(v.estimate)+" · "+(v.low===null?"CI unavailable":pct(v.low)+" to "+pct(v.high)),"muted"))
+    }
+    host.append(details)
+  }
+}
