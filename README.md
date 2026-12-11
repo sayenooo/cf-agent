@@ -74,6 +74,22 @@ python -m cf_agent.repair run runs/4A-repair --practice --language kotlin --coun
 
 Prepare and model-based repair require OPENAI_API_KEY and OPENAI_MODEL. The repair budget is capped at five revisions. Each attempt preserves source, diagnostics, counterexamples and summary. Shrinking tries smaller valid inputs, recalculates the oracle answer, and rechecks the same failure class. Reduced inputs are added to regression tests. Infrastructure and oracle errors stop the loop. Compilation failures can trigger repair. The generated validator and oracle are fallible; human review is mandatory. No guarantee of minimality, global correctness or judge acceptance. Do not use on active or virtual contests.
 
+## Agent benchmark (v0.7)
+
+The bundled practice-v1 manifest contains three historical beginner problems (4A, 71A, 231A), paraphrased statements and disjoint development/holdout cases. Docker fixture mode exercises the evaluation pipeline without API credentials:
+
+```powershell
+python -m cf_agent.benchmark --mode fixture --out runs/benchmark-fixture
+```
+
+For actual model evaluation, set OPENAI_API_KEY and OPENAI_MODEL locally, and run only as independent practice:
+
+```powershell
+python -m cf_agent.benchmark --mode live --practice --language kotlin --n 5 --k 3 --repairs 2 --out runs/benchmark-live
+```
+
+Each initial candidate is an independent request; repair decisions use only development failures. Holdout results are never sent to the model. Metrics use the combinatorial Pass@k estimator, initial compilation rate, conditional repair success, final holdout pass rate, latency and API-reported token counts. Missing usage is null; fixture scores are not AI performance. The report and individual trials are saved as JSON/Markdown, with the manifest hash and experiment settings. Infrastructure/model errors mark the experiment incomplete instead of silently counting as wrong answers. The output directory must not already exist. Public historical tasks may be memorized, local tests are finite, and three beginner tasks cannot support broad capability claims.
+
 ## Scope and development
 
 Independent practice only, never during active or virtual competitions. Explicit confirmation and a finished contest verified through public API are required. No automatic submission.

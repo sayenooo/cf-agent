@@ -1,0 +1,14 @@
+{
+  "4A": {
+    "good": "#include <iostream>\nint main(){int w;std::cin>>w;std::cout<<(w>2&&w%2==0?\"YES\":\"NO\")<<\"\\n\";}",
+    "bad": "#include <iostream>\nint main(){int w;std::cin>>w;std::cout<<(w%2==0?\"YES\":\"NO\")<<\"\\n\";}"
+  },
+  "71A": {
+    "good": "#include <iostream>\n#include <string>\nint main(){int n;std::cin>>n;while(n--){std::string s;std::cin>>s;if(s.size()>10)std::cout<<s.front()<<s.size()-2<<s.back();else std::cout<<s;std::cout<<\"\\n\";}}",
+    "bad": "#include <iostream>\n#include <string>\nint main(){int n;std::cin>>n;while(n--){std::string s;std::cin>>s;if(s.size()>=10)std::cout<<s.front()<<s.size()-2<<s.back();else std::cout<<s;std::cout<<\"\\n\";}}"
+  },
+  "231A": {
+    "good": "#include <iostream>\nint main(){int n,a,b,c,r=0;std::cin>>n;while(n--){std::cin>>a>>b>>c;r+=(a+b+c>=2);}std::cout<<r<<\"\\n\";}",
+    "bad": "#include <iostream>\nint main(){int n,a,b,c,r=0;std::cin>>n;while(n--){std::cin>>a>>b>>c;r+=(a+b+c>2);}std::cout<<r<<\"\\n\";}"
+  }
+}

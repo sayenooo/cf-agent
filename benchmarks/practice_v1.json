@@ -1,0 +1,496 @@
+{
+  "version": "practice-v1",
+  "scope": "Three historical beginner tasks; original paraphrases and independently constructed finite tests.",
+  "tasks": [
+    {
+      "id": "4A",
+      "url": "https://codeforces.com/problemset/problem/4/A",
+      "topic": "math",
+      "statement": "Given an integer w (1 through 100), determine whether it can be expressed as a sum of two positive even integers. Print YES if possible, NO otherwise.",
+      "dev": [
+        {
+          "input": "1\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "2\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "3\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "4\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "8\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "99\n",
+          "output": "NO\n"
+        }
+      ],
+      "holdout": [
+        {
+          "input": "5\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "6\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "7\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "9\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "10\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "11\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "12\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "13\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "14\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "15\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "16\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "17\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "18\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "19\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "20\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "21\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "22\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "23\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "24\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "25\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "26\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "27\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "28\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "29\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "30\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "31\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "32\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "33\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "34\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "35\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "36\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "37\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "38\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "39\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "40\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "41\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "42\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "43\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "44\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "45\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "46\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "47\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "48\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "49\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "50\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "51\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "52\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "53\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "54\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "55\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "56\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "57\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "58\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "59\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "60\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "61\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "62\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "63\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "64\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "65\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "66\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "67\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "68\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "69\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "70\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "71\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "72\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "73\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "74\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "75\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "76\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "77\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "78\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "79\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "80\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "81\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "82\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "83\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "84\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "85\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "86\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "87\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "88\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "89\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "90\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "91\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "92\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "93\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "94\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "95\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "96\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "97\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "98\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "100\n",
+          "output": "YES\n"
+        }
+      ]
+    },
+    {
+      "id": "71A",
+      "url": "https://codeforces.com/problemset/problem/71/A",
+      "topic": "strings",
+      "statement": "Read n (1 through 100), then n lowercase English words of lengths 1 through 100. For a word longer than 10 characters, print its first letter, the number of letters between the endpoints, and its last letter. Otherwise print it unchanged. Print one line per word.",
+      "dev": [
+        {
+          "input": "4\na\nabcdefghij\nabcdefghijk\nlocalization\n",
+          "output": "a\nabcdefghij\na9k\nl10n\n"
+        },
+        {
+          "input": "2\nhello\ninternationalization\n",
+          "output": "hello\ni18n\n"
+        }
+      ],
+      "holdout": [
+        {
+          "input": "100\na\nabz\nabbz\nabbbz\nabbbbz\nabbbbbz\nabbbbbbz\nabbbbbbbz\nabbbbbbbbz\nabbbbbbbbbz\nabbbbbbbbbbz\nabbbbbbbbbbbz\nabbbbbbbbbbbbz\nabbbbbbbbbbbbbz\nabbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\n",
+          "output": "a\nabz\nabbz\nabbbz\nabbbbz\nabbbbbz\nabbbbbbz\nabbbbbbbz\nabbbbbbbbz\na9z\na10z\na11z\na12z\na13z\na14z\na15z\na16z\na17z\na18z\na19z\na20z\na21z\na22z\na23z\na24z\na25z\na26z\na27z\na28z\na29z\na30z\na31z\na32z\na33z\na34z\na35z\na36z\na37z\na38z\na39z\na40z\na41z\na42z\na43z\na44z\na45z\na46z\na47z\na48z\na49z\na50z\na51z\na52z\na53z\na54z\na55z\na56z\na57z\na58z\na59z\na60z\na61z\na62z\na63z\na64z\na65z\na66z\na67z\na68z\na69z\na70z\na71z\na72z\na73z\na74z\na75z\na76z\na77z\na78z\na79z\na80z\na81z\na82z\na83z\na84z\na85z\na86z\na87z\na88z\na89z\na90z\na91z\na92z\na93z\na94z\na95z\na96z\na97z\na98z\na98z\n"
+        },
+        {
+          "input": "4\nabcdefghiz\nabcdefghijz\nz\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+          "output": "abcdefghiz\na9z\nz\na98a\n"
+        }
+      ]
+    },
+    {
+      "id": "231A",
+      "url": "https://codeforces.com/problemset/problem/231/A",
+      "topic": "implementation",
+      "statement": "Read n (1 through 1000), then n rows of three binary integers. Count rows containing at least two ones. Print the count.",
+      "dev": [
+        {
+          "input": "3\n1 1 0\n0 0 1\n1 1 1\n",
+          "output": "2\n"
+        },
+        {
+          "input": "1\n0 0 0\n",
+          "output": "0\n"
+        }
+      ],
+      "holdout": [
+        {
+          "input": "1\n0 0 0\n",
+          "output": "0\n"
+        },
+        {
+          "input": "1\n0 0 1\n",
+          "output": "0\n"
+        },
+        {
+          "input": "1\n0 1 0\n",
+          "output": "0\n"
+        },
+        {
+          "input": "1\n0 1 1\n",
+          "output": "1\n"
+        },
+        {
+          "input": "1\n1 0 0\n",
+          "output": "0\n"
+        },
+        {
+          "input": "1\n1 0 1\n",
+          "output": "1\n"
+        },
+        {
+          "input": "1\n1 1 0\n",
+          "output": "1\n"
+        },
+        {
+          "input": "1\n1 1 1\n",
+          "output": "1\n"
+        },
+        {
+          "input": "1000\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n",
+          "output": "500\n"
+        }
+      ]
+    }
+  ]
+}
