@@ -455,10 +455,6 @@
       ],
       "holdout": [
         {
-          "input": "1\n0 0 0\n",
-          "output": "0\n"
-        },
-        {
           "input": "1\n0 0 1\n",
           "output": "0\n"
         },

@@ -47,6 +47,8 @@ def aggregate(rows,k,repair_budget):
             "end_to_end_success":ratio(len(final),len(rows)),
             "compilation_rate":ratio(sum(r["initial"]["development"]["compiled"] for r in rows),len(rows)),
             "repair_budget":repair_budget,"repair_eligible":len(eligible),
+            "initial_holdout_failures":len(rows)-len(first),"repair_attempted":sum(r["repairs"]>0 for r in rows),
+            "unrepaired_holdout_failures":sum(not r["initial"]["holdout"]["passed"] and r["repairs"]==0 for r in rows),
             "repair_successes":sum(r["final"]["holdout"]["passed"] for r in eligible),
             "repair_success_rate":ratio(sum(r["final"]["holdout"]["passed"] for r in eligible),len(eligible)),
             "regressions":sum(r["initial"]["holdout"]["passed"] and not r["final"]["holdout"]["passed"] for r in rows),
@@ -155,7 +157,7 @@ def render(metrics,config):
            "", "| Metric | Value |","|---|---|"]
     for k,v in metrics.items():
         lines.append(f"| {k} | {json.dumps(v,ensure_ascii=False)} |")
-    lines.extend(["","## Limitations","Three beginner tasks are a smoke benchmark, not a representative evaluation.",
+    lines.extend(["","## Limitations","The bundled three beginner tasks are a smoke benchmark, not a representative evaluation.",
                   "Public historical tasks may be present in model training data. Holdout means not supplied to the model or repair loop, not secret.",
                   "Local time includes Docker overhead. Tokens are null when no API usage exists. No contest submissions.",""])
     return "\n".join(lines)
