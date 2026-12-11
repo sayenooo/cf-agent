@@ -32,6 +32,8 @@ jobs:
           set -e
           test "$code" -eq 1
           test -f /tmp/cf-buggy/seed-42/report.json
+      - name: Offline Docker repair integration
+        run: python -m tests.repair_docker_smoke
       - uses: actions/upload-artifact@v4
         if: always()
         with:
