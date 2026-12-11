@@ -1,0 +1,1391 @@
+{
+  "version": "practice-v2",
+  "scope": "Historical Codeforces practice; curated paraphrases and finite authored test cases. Difficulty is a local category, not an official rating. No hidden judge tests.",
+  "tasks": [
+    {
+      "id": "4A",
+      "url": "https://codeforces.com/problemset/problem/4/A",
+      "topic": "math",
+      "statement": "Given an integer w (1 through 100), determine whether it can be expressed as a sum of two positive even integers. Print YES if possible, NO otherwise.",
+      "dev": [
+        {
+          "input": "1\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "2\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "3\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "4\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "8\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "99\n",
+          "output": "NO\n"
+        }
+      ],
+      "holdout": [
+        {
+          "input": "5\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "6\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "7\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "9\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "10\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "11\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "12\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "13\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "14\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "15\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "16\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "17\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "18\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "19\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "20\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "21\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "22\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "23\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "24\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "25\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "26\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "27\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "28\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "29\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "30\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "31\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "32\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "33\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "34\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "35\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "36\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "37\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "38\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "39\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "40\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "41\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "42\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "43\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "44\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "45\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "46\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "47\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "48\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "49\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "50\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "51\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "52\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "53\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "54\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "55\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "56\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "57\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "58\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "59\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "60\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "61\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "62\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "63\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "64\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "65\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "66\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "67\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "68\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "69\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "70\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "71\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "72\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "73\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "74\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "75\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "76\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "77\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "78\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "79\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "80\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "81\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "82\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "83\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "84\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "85\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "86\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "87\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "88\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "89\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "90\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "91\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "92\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "93\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "94\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "95\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "96\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "97\n",
+          "output": "NO\n"
+        },
+        {
+          "input": "98\n",
+          "output": "YES\n"
+        },
+        {
+          "input": "100\n",
+          "output": "YES\n"
+        }
+      ],
+      "difficulty": "foundation"
+    },
+    {
+      "id": "71A",
+      "url": "https://codeforces.com/problemset/problem/71/A",
+      "topic": "strings",
+      "statement": "Read n (1 through 100), then n lowercase English words of lengths 1 through 100. For a word longer than 10 characters, print its first letter, the number of letters between the endpoints, and its last letter. Otherwise print it unchanged. Print one line per word.",
+      "dev": [
+        {
+          "input": "4\na\nabcdefghij\nabcdefghijk\nlocalization\n",
+          "output": "a\nabcdefghij\na9k\nl10n\n"
+        },
+        {
+          "input": "2\nhello\ninternationalization\n",
+          "output": "hello\ni18n\n"
+        }
+      ],
+      "holdout": [
+        {
+          "input": "100\na\nabz\nabbz\nabbbz\nabbbbz\nabbbbbz\nabbbbbbz\nabbbbbbbz\nabbbbbbbbz\nabbbbbbbbbz\nabbbbbbbbbbz\nabbbbbbbbbbbz\nabbbbbbbbbbbbz\nabbbbbbbbbbbbbz\nabbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\nabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbz\n",
+          "output": "a\nabz\nabbz\nabbbz\nabbbbz\nabbbbbz\nabbbbbbz\nabbbbbbbz\nabbbbbbbbz\na9z\na10z\na11z\na12z\na13z\na14z\na15z\na16z\na17z\na18z\na19z\na20z\na21z\na22z\na23z\na24z\na25z\na26z\na27z\na28z\na29z\na30z\na31z\na32z\na33z\na34z\na35z\na36z\na37z\na38z\na39z\na40z\na41z\na42z\na43z\na44z\na45z\na46z\na47z\na48z\na49z\na50z\na51z\na52z\na53z\na54z\na55z\na56z\na57z\na58z\na59z\na60z\na61z\na62z\na63z\na64z\na65z\na66z\na67z\na68z\na69z\na70z\na71z\na72z\na73z\na74z\na75z\na76z\na77z\na78z\na79z\na80z\na81z\na82z\na83z\na84z\na85z\na86z\na87z\na88z\na89z\na90z\na91z\na92z\na93z\na94z\na95z\na96z\na97z\na98z\na98z\n"
+        },
+        {
+          "input": "4\nabcdefghiz\nabcdefghijz\nz\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+          "output": "abcdefghiz\na9z\nz\na98a\n"
+        }
+      ],
+      "difficulty": "foundation"
+    },
+    {
+      "id": "231A",
+      "url": "https://codeforces.com/problemset/problem/231/A",
+      "topic": "implementation",
+      "statement": "Read n (1 through 1000), then n rows of three binary integers. Count rows containing at least two ones. Print the count.",
+      "dev": [
+        {
+          "input": "3\n1 1 0\n0 0 1\n1 1 1\n",
+          "output": "2\n"
+        },
+        {
+          "input": "1\n0 0 0\n",
+          "output": "0\n"
+        }
+      ],
+      "holdout": [
+        {
+          "input": "1\n0 0 1\n",
+          "output": "0\n"
+        },
+        {
+          "input": "1\n0 1 0\n",
+          "output": "0\n"
+        },
+        {
+          "input": "1\n0 1 1\n",
+          "output": "1\n"
+        },
+        {
+          "input": "1\n1 0 0\n",
+          "output": "0\n"
+        },
+        {
+          "input": "1\n1 0 1\n",
+          "output": "1\n"
+        },
+        {
+          "input": "1\n1 1 0\n",
+          "output": "1\n"
+        },
+        {
+          "input": "1\n1 1 1\n",
+          "output": "1\n"
+        },
+        {
+          "input": "1000\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n0 1 1\n0 0 0\n1 0 1\n0 1 0\n1 1 1\n1 0 0\n0 0 1\n1 1 0\n",
+          "output": "500\n"
+        }
+      ],
+      "difficulty": "foundation"
+    },
+    {
+      "id": "1A",
+      "url": "https://codeforces.com/problemset/problem/1/A",
+      "topic": "math",
+      "difficulty": "foundation",
+      "statement": "Read positive integers n,m,a (each at most 10^9). Find the minimum number of a by a square tiles needed to cover an n by m rectangle; tiles align with its sides, may extend beyond it and may not be cut. Print the integer count.",
+      "dev": [
+        {
+          "input": "6 6 4\n",
+          "output": "4\n"
+        },
+        {
+          "input": "1 1 1\n",
+          "output": "1\n"
+        }
+      ],
+      "holdout": [
+        {
+          "input": "1 9 4\n",
+          "output": "3\n"
+        },
+        {
+          "input": "1000000000 1000000000 1\n",
+          "output": "1000000000000000000\n"
+        },
+        {
+          "input": "8 12 4\n",
+          "output": "6\n"
+        },
+        {
+          "input": "7 8 3\n",
+          "output": "9\n"
+        }
+      ]
+    },
+    {
+      "id": "50A",
+      "url": "https://codeforces.com/problemset/problem/50/A",
+      "topic": "greedy",
+      "difficulty": "foundation",
+      "statement": "Read M,N (1..16). Maximize the number of nonoverlapping 2 by 1 dominoes placed fully on an M by N board; rotations allowed. Print the count.",
+      "dev": [
+        {
+          "input": "2 4\n",
+          "output": "4\n"
+        },
+        {
+          "input": "3 3\n",
+          "output": "4\n"
+        }
+      ],
+      "holdout": [
+        {
+          "input": "1 1\n",
+          "output": "0\n"
+        },
+        {
+          "input": "1 16\n",
+          "output": "8\n"
+        },
+        {
+          "input": "15 15\n",
+          "output": "112\n"
+        },
+        {
+          "input": "16 16\n",
+          "output": "128\n"
+        }
+      ]
+    },
+    {
+      "id": "118A",
+      "url": "https://codeforces.com/problemset/problem/118/A",
+      "topic": "strings",
+      "difficulty": "foundation",
+      "statement": "Read a string of 1..100 Latin letters. Remove vowels a,o,y,e,u,i regardless of case, lowercase all remaining letters, and prefix each remaining letter with a dot. At least one consonant exists. Print the transformed string.",
+      "dev": [
+        {
+          "input": "tour\n",
+          "output": ".t.r\n"
+        },
+        {
+          "input": "Codeforces\n",
+          "output": ".c.d.f.r.c.s\n"
+        }
+      ],
+      "holdout": [
+        {
+          "input": "aYbE\n",
+          "output": ".b\n"
+        },
+        {
+          "input": "XYZ\n",
+          "output": ".x.z\n"
+        },
+        {
+          "input": "RhYtHm\n",
+          "output": ".r.h.t.h.m\n"
+        },
+        {
+          "input": "BBBB\n",
+          "output": ".b.b.b.b\n"
+        }
+      ]
+    },
+    {
+      "id": "112A",
+      "url": "https://codeforces.com/problemset/problem/112/A",
+      "topic": "strings",
+      "difficulty": "foundation",
+      "statement": "Read two equal-length Latin-letter strings (length 1..100). Compare them lexicographically ignoring case; print -1 if first is smaller, 0 if equal, 1 if larger.",
+      "dev": [
+        {
+          "input": "aaaa\naaaA\n",
+          "output": "0\n"
+        },
+        {
+          "input": "abs\nAbz\n",
+          "output": "-1\n"
+        }
+      ],
+      "holdout": [
+        {
+          "input": "Z\na\n",
+          "output": "1\n"
+        },
+        {
+          "input": "aB\nAc\n",
+          "output": "-1\n"
+        },
+        {
+          "input": "Hello\nhELLo\n",
+          "output": "0\n"
+        },
+        {
+          "input": "bAa\nAaZ\n",
+          "output": "1\n"
+        }
+      ]
+    },
+    {
+      "id": "263A",
+      "url": "https://codeforces.com/problemset/problem/263/A",
+      "topic": "implementation",
+      "difficulty": "foundation",
+      "statement": "Read a 5 by 5 matrix with exactly one 1 and all other entries zero. One move swaps adjacent rows or adjacent columns. Print the minimum moves to place 1 at the center.",
+      "dev": [
+        {
+          "input": "0 0 0 0 0\n0 0 0 0 0\n0 1 0 0 0\n0 0 0 0 0\n0 0 0 0 0\n",
+          "output": "1\n"
+        }
+      ],
+      "holdout": [
+        {
+          "input": "1 0 0 0 0\n0 0 0 0 0\n0 0 0 0 0\n0 0 0 0 0\n0 0 0 0 0\n",
+          "output": "4\n"
+        },
+        {
+          "input": "0 0 0 0 0\n0 0 0 0 0\n0 0 1 0 0\n0 0 0 0 0\n0 0 0 0 0\n",
+          "output": "0\n"
+        },
+        {
+          "input": "0 0 0 0 0\n0 0 0 0 0\n0 0 0 0 0\n0 0 0 0 1\n0 0 0 0 0\n",
+          "output": "3\n"
+        }
+      ]
+    },
+    {
+      "id": "339A",
+      "url": "https://codeforces.com/problemset/problem/339/A",
+      "topic": "sorting",
+      "difficulty": "foundation",
+      "statement": "Read a sum of numbers 1,2,3 separated by plus signs, length at most 100. Print an equivalent sum whose summands are in nondecreasing order.",
+      "dev": [
+        {
+          "input": "3+2+1\n",
+          "output": "1+2+3\n"
+        },
+        {
+          "input": "1\n",
+          "output": "1\n"
+        }
+      ],
+      "holdout": [
+        {
+          "input": "2+2+1+3\n",
+          "output": "1+2+2+3\n"
+        },
+        {
+          "input": "3+3\n",
+          "output": "3+3\n"
+        },
+        {
+          "input": "3+1+1+2+1\n",
+          "output": "1+1+1+2+3\n"
+        }
+      ]
+    },
+    {
+      "id": "266A",
+      "url": "https://codeforces.com/problemset/problem/266/A",
+      "topic": "implementation",
+      "difficulty": "foundation",
+      "statement": "Read n (1..50) and a length-n string of R,G,B. Remove the minimum number of stones so adjacent remaining stones differ in color. Print the number removed.",
+      "dev": [
+        {
+          "input": "3\nRRG\n",
+          "output": "1\n"
+        },
+        {
+          "input": "1\nB\n",
+          "output": "0\n"
+        }
+      ],
+      "holdout": [
+        {
+          "input": "5\nRRRRR\n",
+          "output": "4\n"
+        },
+        {
+          "input": "6\nRGBRGB\n",
+          "output": "0\n"
+        },
+        {
+          "input": "8\nRRGGBBRR\n",
+          "output": "4\n"
+        }
+      ]
+    },
+    {
+      "id": "236A",
+      "url": "https://codeforces.com/problemset/problem/236/A",
+      "topic": "strings",
+      "difficulty": "foundation",
+      "statement": "Read a nonempty lowercase Latin username of length at most 100. If the number of distinct letters is even print CHAT WITH HER!, otherwise print IGNORE HIM!.",
+      "dev": [
+        {
+          "input": "wjmzbmr\n",
+          "output": "CHAT WITH HER!\n"
+        },
+        {
+          "input": "xiaodao\n",
+          "output": "IGNORE HIM!\n"
+        }
+      ],
+      "holdout": [
+        {
+          "input": "a\n",
+          "output": "IGNORE HIM!\n"
+        },
+        {
+          "input": "ababab\n",
+          "output": "CHAT WITH HER!\n"
+        },
+        {
+          "input": "abcabc\n",
+          "output": "IGNORE HIM!\n"
+        }
+      ]
+    },
+    {
+      "id": "281A",
+      "url": "https://codeforces.com/problemset/problem/281/A",
+      "topic": "strings",
+      "difficulty": "foundation",
+      "statement": "Read a nonempty word of upper/lowercase Latin letters, length at most 1000. Capitalize its first character only and leave the remainder unchanged. Print the result.",
+      "dev": [
+        {
+          "input": "konjac\n",
+          "output": "Konjac\n"
+        },
+        {
+          "input": "ApPLe\n",
+          "output": "ApPLe\n"
+        }
+      ],
+      "holdout": [
+        {
+          "input": "z\n",
+          "output": "Z\n"
+        },
+        {
+          "input": "aBC\n",
+          "output": "ABC\n"
+        },
+        {
+          "input": "ZZz\n",
+          "output": "ZZz\n"
+        }
+      ]
+    },
+    {
+      "id": "791A",
+      "url": "https://codeforces.com/problemset/problem/791/A",
+      "topic": "implementation",
+      "difficulty": "foundation",
+      "statement": "Read integers a,b (1<=a<=b<=10). Each year a triples and b doubles. Print how many years until a is strictly greater than b.",
+      "dev": [
+        {
+          "input": "4 7\n",
+          "output": "2\n"
+        },
+        {
+          "input": "1 1\n",
+          "output": "1\n"
+        }
+      ],
+      "holdout": [
+        {
+          "input": "4 9\n",
+          "output": "3\n"
+        },
+        {
+          "input": "1 10\n",
+          "output": "6\n"
+        },
+        {
+          "input": "10 10\n",
+          "output": "1\n"
+        },
+        {
+          "input": "2 3\n",
+          "output": "2\n"
+        }
+      ]
+    },
+    {
+      "id": "617A",
+      "url": "https://codeforces.com/problemset/problem/617/A",
+      "topic": "math",
+      "difficulty": "foundation",
+      "statement": "Read x (1..1000000). Starting at zero, an elephant moves forward 1 through 5 units per step. Print minimum steps to reach x.",
+      "dev": [
+        {
+          "input": "5\n",
+          "output": "1\n"
+        },
+        {
+          "input": "12\n",
+          "output": "3\n"
+        }
+      ],
+      "holdout": [
+        {
+          "input": "1\n",
+          "output": "1\n"
+        },
+        {
+          "input": "6\n",
+          "output": "2\n"
+        },
+        {
+          "input": "1000000\n",
+          "output": "200000\n"
+        },
+        {
+          "input": "999999\n",
+          "output": "200000\n"
+        }
+      ]
+    },
+    {
+      "id": "546A",
+      "url": "https://codeforces.com/problemset/problem/546/A",
+      "topic": "math",
+      "difficulty": "foundation",
+      "statement": "Read k,n,w (1<=k,w<=1000, 0<=n<=10^9). Banana i costs i*k; a soldier wants w bananas and owns n money. Print how much he must borrow, zero if sufficient.",
+      "dev": [
+        {
+          "input": "3 17 4\n",
+          "output": "13\n"
+        },
+        {
+          "input": "1 10 2\n",
+          "output": "0\n"
+        }
+      ],
+      "holdout": [
+        {
+          "input": "1 0 1\n",
+          "output": "1\n"
+        },
+        {
+          "input": "1000 0 1000\n",
+          "output": "500500000\n"
+        },
+        {
+          "input": "2 12 3\n",
+          "output": "0\n"
+        },
+        {
+          "input": "2 11 3\n",
+          "output": "1\n"
+        }
+      ]
+    },
+    {
+      "id": "266B",
+      "url": "https://codeforces.com/problemset/problem/266/B",
+      "topic": "simulation",
+      "difficulty": "foundation",
+      "statement": "Read n,t (1..50) and a string of B/G of length n. Each second simultaneously swap every adjacent BG pair to GB. Print the queue after t seconds.",
+      "dev": [
+        {
+          "input": "5 1\nBGGBG\n",
+          "output": "GBGGB\n"
+        },
+        {
+          "input": "3 2\nBBB\n",
+          "output": "BBB\n"
+        }
+      ],
+      "holdout": [
+        {
+          "input": "2 1\nBG\n",
+          "output": "GB\n"
+        },
+        {
+          "input": "4 2\nBBGG\n",
+          "output": "GBGB\n"
+        },
+        {
+          "input": "5 50\nBBBGG\n",
+          "output": "GGBBB\n"
+        },
+        {
+          "input": "1 3\nG\n",
+          "output": "G\n"
+        }
+      ]
+    },
+    {
+      "id": "467A",
+      "url": "https://codeforces.com/problemset/problem/467/A",
+      "topic": "implementation",
+      "difficulty": "foundation",
+      "statement": "Read n (1..100) and n room pairs p,q with 0<=p<=q<=100. Count rooms where at least two more people fit. Print the count.",
+      "dev": [
+        {
+          "input": "3\n1 1\n2 2\n3 3\n",
+          "output": "0\n"
+        },
+        {
+          "input": "2\n0 2\n2 3\n",
+          "output": "1\n"
+        }
+      ],
+      "holdout": [
+        {
+          "input": "1\n0 100\n",
+          "output": "1\n"
+        },
+        {
+          "input": "4\n1 3\n2 4\n5 6\n7 7\n",
+          "output": "2\n"
+        },
+        {
+          "input": "1\n98 100\n",
+          "output": "1\n"
+        }
+      ]
+    },
+    {
+      "id": "25A",
+      "url": "https://codeforces.com/problemset/problem/25/A",
+      "topic": "implementation",
+      "difficulty": "intermediate",
+      "statement": "Read n (3..100) and n positive integers <=100. Exactly one integer has parity different from all others. Print its one-based position.",
+      "dev": [
+        {
+          "input": "5\n2 4 7 8 10\n",
+          "output": "3\n"
+        },
+        {
+          "input": "3\n1 2 3\n",
+          "output": "2\n"
+        }
+      ],
+      "holdout": [
+        {
+          "input": "3\n2 4 1\n",
+          "output": "3\n"
+        },
+        {
+          "input": "4\n2 1 3 5\n",
+          "output": "1\n"
+        },
+        {
+          "input": "5\n1 3 5 7 8\n",
+          "output": "5\n"
+        }
+      ]
+    },
+    {
+      "id": "160A",
+      "url": "https://codeforces.com/problemset/problem/160/A",
+      "topic": "greedy",
+      "difficulty": "foundation",
+      "statement": "Read n (1..100), then n positive coin values <=100. Take the fewest coins so their total is strictly more than the total of all remaining coins. Print how many coins.",
+      "dev": [
+        {
+          "input": "2\n3 3\n",
+          "output": "2\n"
+        },
+        {
+          "input": "3\n2 1 2\n",
+          "output": "2\n"
+        }
+      ],
+      "holdout": [
+        {
+          "input": "1\n100\n",
+          "output": "1\n"
+        },
+        {
+          "input": "4\n1 1 1 1\n",
+          "output": "3\n"
+        },
+        {
+          "input": "4\n1 2 3 10\n",
+          "output": "1\n"
+        },
+        {
+          "input": "5\n1 2 3 4 5\n",
+          "output": "2\n"
+        }
+      ]
+    },
+    {
+      "id": "455A",
+      "url": "https://codeforces.com/problemset/problem/455/A",
+      "topic": "dynamic programming",
+      "difficulty": "intermediate",
+      "statement": "Read n (1..100000) and n integers a_i (1..100000). Choosing an occurrence of x earns x points and removes that occurrence and all occurrences of x-1 and x+1. Repeat to maximize total points. Print the maximum.",
+      "dev": [
+        {
+          "input": "3\n1 2 3\n",
+          "output": "4\n"
+        },
+        {
+          "input": "2\n1 2\n",
+          "output": "2\n"
+        }
+      ],
+      "holdout": [
+        {
+          "input": "5\n2 2 3 3 3\n",
+          "output": "9\n"
+        },
+        {
+          "input": "4\n1 1 3 3\n",
+          "output": "8\n"
+        },
+        {
+          "input": "1\n100000\n",
+          "output": "100000\n"
+        },
+        {
+          "input": "6\n1 2 2 3 3 4\n",
+          "output": "8\n"
+        },
+        {
+          "input": "5\n100000 99999 100000 1 1\n",
+          "output": "200002\n"
+        }
+      ]
+    },
+    {
+      "id": "580C",
+      "url": "https://codeforces.com/problemset/problem/580/C",
+      "topic": "trees",
+      "difficulty": "intermediate",
+      "statement": "Read n,m (2<=n<=100000,1<=m<=n), n binary flags indicating cats, and n-1 edges of a tree rooted at vertex 1. Count leaves (vertices other than root with no children) whose root path never contains more than m consecutive cat vertices. Print the count.",
+      "dev": [
+        {
+          "input": "4 1\n1 1 0 0\n1 2\n1 3\n2 4\n",
+          "output": "1\n"
+        },
+        {
+          "input": "2 1\n0 1\n1 2\n",
+          "output": "1\n"
+        }
+      ],
+      "holdout": [
+        {
+          "input": "2 1\n1 1\n1 2\n",
+          "output": "0\n"
+        },
+        {
+          "input": "5 1\n1 0 1 0 1\n1 2\n2 3\n3 4\n4 5\n",
+          "output": "1\n"
+        },
+        {
+          "input": "5 2\n1 1 1 0 1\n1 2\n1 3\n2 4\n2 5\n",
+          "output": "2\n"
+        },
+        {
+          "input": "4 4\n1 1 1 1\n1 2\n2 3\n3 4\n",
+          "output": "1\n"
+        }
+      ]
+    },
+    {
+      "id": "474B",
+      "url": "https://codeforces.com/problemset/problem/474/B",
+      "topic": "binary search",
+      "difficulty": "intermediate",
+      "statement": "Read n (1..100000), positive pile sizes a_i with total <=1000000, then m (1..100000) query labels q in 1..sum(a). Worms are numbered consecutively by pile. For each q print its one-based pile index.",
+      "dev": [
+        {
+          "input": "3\n2 3 4\n3\n1 5 9\n",
+          "output": "1\n2\n3\n"
+        }
+      ],
+      "holdout": [
+        {
+          "input": "1\n10\n3\n1 5 10\n",
+          "output": "1\n1\n1\n"
+        },
+        {
+          "input": "4\n1 1 1 1\n4\n4 1 3 2\n",
+          "output": "4\n1\n3\n2\n"
+        },
+        {
+          "input": "3\n2 2 2\n4\n2 3 4 5\n",
+          "output": "1\n2\n2\n3\n"
+        }
+      ]
+    },
+    {
+      "id": "706B",
+      "url": "https://codeforces.com/problemset/problem/706/B",
+      "topic": "binary search",
+      "difficulty": "intermediate",
+      "statement": "Read n (1..100000), n shop prices (1..100000), then q (1..100000) budgets (1..10^9). For each budget output the number of shops with price at most that budget.",
+      "dev": [
+        {
+          "input": "5\n3 10 8 6 11\n3\n1 10 100\n",
+          "output": "0\n4\n5\n"
+        }
+      ],
+      "holdout": [
+        {
+          "input": "4\n5 5 5 5\n3\n4 5 6\n",
+          "output": "0\n4\n4\n"
+        },
+        {
+          "input": "1\n1\n2\n1 1000000000\n",
+          "output": "1\n1\n"
+        },
+        {
+          "input": "5\n9 1 4 1 7\n3\n1 6 9\n",
+          "output": "2\n3\n5\n"
+        }
+      ]
+    },
+    {
+      "id": "270A",
+      "url": "https://codeforces.com/problemset/problem/270/A",
+      "topic": "math",
+      "difficulty": "foundation",
+      "statement": "Read t (1..180), then t integer angles a (1..179). For each angle print YES if it is the interior angle of a regular polygon with an integer number of sides >=3, otherwise NO.",
+      "dev": [
+        {
+          "input": "3\n60\n90\n179\n",
+          "output": "YES\nYES\nYES\n"
+        }
+      ],
+      "holdout": [
+        {
+          "input": "4\n1\n120\n100\n135\n",
+          "output": "NO\nYES\nNO\nYES\n"
+        },
+        {
+          "input": "3\n108\n144\n178\n",
+          "output": "YES\nYES\nYES\n"
+        },
+        {
+          "input": "2\n59\n61\n",
+          "output": "NO\nNO\n"
+        }
+      ]
+    },
+    {
+      "id": "230B",
+      "url": "https://codeforces.com/problemset/problem/230/B",
+      "topic": "number theory",
+      "difficulty": "intermediate",
+      "statement": "Read n (1..100000) then n positive integers x_i <=10^12. For each print YES if x_i has exactly three distinct positive divisors, otherwise NO.",
+      "dev": [
+        {
+          "input": "4\n4 5 6 9\n",
+          "output": "YES\nNO\nNO\nYES\n"
+        }
+      ],
+      "holdout": [
+        {
+          "input": "6\n1 2 16 25 49 121\n",
+          "output": "NO\nNO\nNO\nYES\nYES\nYES\n"
+        },
+        {
+          "input": "3\n1000000000000 999966000289 999999\n",
+          "output": "NO\nYES\nNO\n"
+        },
+        {
+          "input": "4\n36 81 169 289\n",
+          "output": "NO\nNO\nYES\nYES\n"
+        }
+      ]
+    },
+    {
+      "id": "279B",
+      "url": "https://codeforces.com/problemset/problem/279/B",
+      "topic": "two pointers",
+      "difficulty": "intermediate",
+      "statement": "Read n,t (1<=n<=100000,1<=t<=10^9) and n reading times a_i (1..10000). Find the maximum length of a contiguous segment whose sum is at most t. Print that length.",
+      "dev": [
+        {
+          "input": "4 5\n3 1 2 1\n",
+          "output": "3\n"
+        },
+        {
+          "input": "3 1\n2 2 2\n",
+          "output": "0\n"
+        }
+      ],
+      "holdout": [
+        {
+          "input": "1 4\n4\n",
+          "output": "1\n"
+        },
+        {
+          "input": "5 6\n1 2 3 4 1\n",
+          "output": "3\n"
+        },
+        {
+          "input": "5 100\n10 10 10 10 10\n",
+          "output": "5\n"
+        },
+        {
+          "input": "6 4\n5 1 1 1 1 5\n",
+          "output": "4\n"
+        }
+      ]
+    },
+    {
+      "id": "363B",
+      "url": "https://codeforces.com/problemset/problem/363/B",
+      "topic": "prefix sums",
+      "difficulty": "intermediate",
+      "statement": "Read n,k (1<=k<=n<=150000) and n positive heights <=100. Print the one-based start of a length-k contiguous segment with minimum sum. Any minimum is valid; benchmark tests use unique minimum.",
+      "dev": [
+        {
+          "input": "5 2\n3 1 2 5 6\n",
+          "output": "2\n"
+        }
+      ],
+      "holdout": [
+        {
+          "input": "1 1\n7\n",
+          "output": "1\n"
+        },
+        {
+          "input": "4 4\n5 1 3 2\n",
+          "output": "1\n"
+        },
+        {
+          "input": "5 2\n9 8 7 2 1\n",
+          "output": "4\n"
+        },
+        {
+          "input": "5 1\n8 3 1 9 4\n",
+          "output": "3\n"
+        }
+      ]
+    },
+    {
+      "id": "313B",
+      "url": "https://codeforces.com/problemset/problem/313/B",
+      "topic": "prefix sums",
+      "difficulty": "intermediate",
+      "statement": "Read a string s of '.' and '#' of length 2..100000, then m (1..100000) queries l,r (1<=l<r<=len(s)). For each query count indices i from l to r-1 with s_i=s_(i+1). Print each count.",
+      "dev": [
+        {
+          "input": "..##.\n3\n1 5\n1 2\n2 4\n",
+          "output": "2\n1\n1\n"
+        }
+      ],
+      "holdout": [
+        {
+          "input": ".#.#\n2\n1 4\n2 3\n",
+          "output": "0\n0\n"
+        },
+        {
+          "input": "#####\n2\n1 5\n2 4\n",
+          "output": "4\n2\n"
+        },
+        {
+          "input": "#..#..\n3\n1 6\n2 5\n5 6\n",
+          "output": "2\n1\n1\n"
+        }
+      ]
+    },
+    {
+      "id": "166A",
+      "url": "https://codeforces.com/problemset/problem/166/A",
+      "topic": "sorting",
+      "difficulty": "intermediate",
+      "statement": "Read n,k (1<=k<=n<=50) and n team pairs p_i,t_i (1..50). Rank by larger p first, then smaller t. Print how many teams have exactly the same pair as the team at position k (one-based).",
+      "dev": [
+        {
+          "input": "5 2\n3 10\n4 20\n3 10\n2 1\n3 20\n",
+          "output": "2\n"
+        }
+      ],
+      "holdout": [
+        {
+          "input": "1 1\n1 1\n",
+          "output": "1\n"
+        },
+        {
+          "input": "4 4\n1 2\n1 2\n2 3\n2 3\n",
+          "output": "2\n"
+        },
+        {
+          "input": "4 2\n3 1\n3 2\n3 2\n1 1\n",
+          "output": "2\n"
+        }
+      ]
+    },
+    {
+      "id": "327A",
+      "url": "https://codeforces.com/problemset/problem/327/A",
+      "topic": "dynamic programming",
+      "difficulty": "intermediate",
+      "statement": "Read n (1..100) and n binary numbers. You must flip every bit in exactly one nonempty contiguous segment. Print the maximum possible number of ones after the operation.",
+      "dev": [
+        {
+          "input": "5\n1 0 0 1 0\n",
+          "output": "4\n"
+        },
+        {
+          "input": "3\n1 1 1\n",
+          "output": "2\n"
+        }
+      ],
+      "holdout": [
+        {
+          "input": "1\n0\n",
+          "output": "1\n"
+        },
+        {
+          "input": "1\n1\n",
+          "output": "0\n"
+        },
+        {
+          "input": "4\n0 0 0 0\n",
+          "output": "4\n"
+        },
+        {
+          "input": "6\n0 1 0 1 0 1\n",
+          "output": "4\n"
+        }
+      ]
+    },
+    {
+      "id": "158A",
+      "url": "https://codeforces.com/problemset/problem/158/A",
+      "topic": "implementation",
+      "difficulty": "foundation",
+      "statement": "Read n,k (1<=k<=n<=50), then n nonincreasing integer scores a_i (0..100). Count contestants with positive score at least the score in position k. Print the count.",
+      "dev": [
+        {
+          "input": "8 5\n10 9 8 7 7 7 5 5\n",
+          "output": "6\n"
+        },
+        {
+          "input": "4 2\n0 0 0 0\n",
+          "output": "0\n"
+        }
+      ],
+      "holdout": [
+        {
+          "input": "3 3\n5 0 0\n",
+          "output": "1\n"
+        },
+        {
+          "input": "4 1\n10 10 9 8\n",
+          "output": "2\n"
+        },
+        {
+          "input": "1 1\n1\n",
+          "output": "1\n"
+        }
+      ]
+    }
+  ]
+}
