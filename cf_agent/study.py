@@ -50,7 +50,7 @@ def report_text(result):
     lines.extend(["","## Paired differences (second minus first)",""])
     for c in result["comparisons"]:
         lines.append("- "+c["second"]+" vs "+c["first"]+": final pass difference "+cell(c["confidence"]["final_pass"]))
-    lines.extend(["","## Method and limits",
+    lines.extend(["","## Budget accounting", "", f"Calls: {result['budget']['calls']}; accounted tokens: {result['budget']['accounted_tokens']}; estimated USD: {result['budget']['estimated_usd']}.", "", "## Method and limits",
                   "95% percentile bootstrap resamples whole task clusters (5,000 repetitions; fixed seed). Intervals reflect variation over this curated task set, not independent token samples or all programming tasks. Degenerate intervals may be misleading; fewer than five clusters receive no interval. Pairwise comparisons are descriptive and not adjusted for multiplicity.",
                   "Same tasks, candidate count, language, repair budget and local runner. Model calls are interleaved in a fixed seeded order. The repair policy sees development failures only. Public tasks may be memorized.",
                   "Token prices are supplied by the user and are not a provider invoice.",""])
