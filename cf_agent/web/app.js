@@ -65,7 +65,7 @@ $("load").onclick=()=>load(false);$("manual").onclick=()=>load(true);
 $("language").onchange=()=>{$("trustedCode").checked=false;sync();text("langMetric",$("language").value==="kotlin"?"Kotlin":"C++17");text("verdict","Not tested");text("passed","—")};
 $("code").oninput=()=>{$("trustedCode").checked=false;sync();text("verdict","Not tested");text("passed","—")};
 $("solve").onclick=async()=>{const out=await call("solve",payload());if(out){$("trustedCode").checked=false;$("code").value=out.code;sync();text("explanation",out.explanation+"\n\nProof\n"+out.proof+"\n\nComplexity\n"+out.complexity);text("verdict","Not tested");text("passed","—");await refreshRuns()}};
-$("test").onclick=async()=>{const out=await call("samples",payload());if(out){$("trustedCode").checked=false;sync();show(out);await refreshRuns()}};
+$("test").onclick=async()=>{const data=payload();$("trustedCode").checked=false;sync();const out=await call("samples",data);if(out){show(out);await refreshRuns()}};
 $("prepare").onclick=async()=>{const out=await call("prepare",payload());if(out){assets.forEach(k=>$(k).value=out[k]);text("rationale",out.rationale);invalidate()}};
 assets.forEach(k=>$(k).oninput=invalidate);
 $("repairs").oninput=sync;
@@ -74,7 +74,7 @@ $("approve").onclick=async()=>{const out=await call("review",payload());if(out){
 $("repair").onclick=async()=>{const out=await call("repair",payload());if(out){$("trustedCode").checked=false;$("code").value=out.code;sync();show(out);await refreshRuns()}};
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("code").value);notice("Code copied")}catch(e){notice("Clipboard unavailable; select and copy the source manually")}};
 $("save").onclick=()=>{const a=document.createElement("a"),url=URL.createObjectURL(new Blob([$("code").value],{type:"text/plain"}));a.href=url;a.download=$("language").value==="kotlin"?"Main.kt":"main.cpp";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
-fetch("/api/config").then(r=>r.json()).then(c=>{token=c.token;configured=c.model_configured;if(!configured)$("repairs").value="0";text("apiState",configured?"AI configured":"Manual mode · API not configured");sync();return refreshLibrary(true)}).catch(()=>notice("Local server unavailable"));
+fetch("/api/config").then(r=>r.json()).then(c=>{token=c.token;configured=c.model_configured;if(!configured)$("repairs").value="0";text("apiState",configured?"AI configured":"Manual mode · API not configured");$("backend").value=c.default_backend||"docker";$("backend").onchange();sync();return refreshLibrary(true).then(()=>{if(c.auto_diagnose)return $("diagnose").onclick()})}).catch(()=>notice("Local server unavailable"));
 sync();
 
 function el(tag,value,cls){const x=document.createElement(tag);if(value!==undefined)x.textContent=value;if(cls)x.className=cls;return x}

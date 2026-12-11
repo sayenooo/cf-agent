@@ -270,7 +270,9 @@ class Handler(BaseHTTPRequestHandler):
         if not self.allowed_host():
             return self.reply(403,{"error":"Invalid host"})
         if self.path=="/api/config":
-            return self.reply(200,{"token":self.server.token,"model_configured":bool(self.server.workspace.model and os.getenv("OPENAI_API_KEY"))})
+            return self.reply(200,{"token":self.server.token,"model_configured":bool(self.server.workspace.model and os.getenv("OPENAI_API_KEY")),
+                                   "default_backend":"wsl" if os.getenv("CF_AGENT_DEFAULT_BACKEND")=="wsl" else "docker",
+                                   "auto_diagnose":os.getenv("CF_AGENT_DEFAULT_BACKEND")=="wsl"})
         files={"/":("index.html","text/html"),"/app.css":("app.css","text/css"),"/app.js":("app.js","text/javascript")}
         if self.path not in files:
             return self.reply(404,{"error":"Not found"})
