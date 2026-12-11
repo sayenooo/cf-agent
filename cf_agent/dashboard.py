@@ -1,0 +1,224 @@
+"""Local-only dashboard. Never expose this server to the public Internet."""
+import argparse
+import hmac
+import json
+import os
+import secrets
+import threading
+import uuid
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from .core import parse_problem, require_practice, statement, solve
+from .repair import synthesize, revise, approve, verify_review, build_suite, repair_loop, write_json, read_json
+from .testing import check_samples, MAX_CASES, TestingError, CompilationError
+
+STATIC = Path(__file__).with_name("web")
+ASSETS = ("oracle", "generator", "validator")
+LIMIT = 2 * 1024 * 1024
+
+
+def text_field(data, key, limit=262144, empty=False):
+    value = data.get(key, "")
+    if not isinstance(value, str) or len(value.encode()) > limit or (not empty and not value.strip()):
+        raise ValueError("Invalid " + key)
+    return value
+
+
+def number(data, key, default, low, high):
+    v = data.get(key, default)
+    if type(v) is not int or not low <= v <= high:
+        raise ValueError("Invalid " + key)
+    return v
+
+
+def samples_field(value):
+    if not isinstance(value, list) or not 1 <= len(value) <= MAX_CASES:
+        raise ValueError("Provide 1–200 official samples")
+    return [{"input":text_field(s,"input",65536,True),"output":text_field(s,"output",65536,True)} for s in value]
+
+
+class Workspace:
+    def __init__(self, root):
+        self.root = Path(root)
+        self.directory = None
+        self.lock = threading.Lock()
+        self.language = "kotlin"
+        self.model = os.getenv("OPENAI_MODEL", "")
+
+    def current(self):
+        if self.directory is None:
+            raise ValueError("Load a problem first")
+        return self.directory
+
+    def practice(self, data, url):
+        cid, _ = parse_problem(url)
+        require_practice(cid, data.get("practice") is True)
+
+    def dispatch(self, action, data):
+        if not isinstance(data, dict):
+            raise ValueError("Expected a JSON object")
+        if not self.lock.acquire(blocking=False):
+            raise ValueError("Another operation is running")
+        try:
+            return self.perform(action, data)
+        finally:
+            self.lock.release()
+
+    def perform(self, action, data):
+        if action == "load":
+            url = text_field(data, "url", 2048)
+            self.practice(data, url)
+            if data.get("manual") is True:
+                txt = text_field(data, "statement")
+                samples = samples_field(data.get("samples"))
+            else:
+                txt, samples = statement(url)
+                samples = samples_field(samples)
+            d = self.root / uuid.uuid4().hex
+            d.mkdir(parents=True)
+            write_json(d/"problem.json", {"url":url})
+            write_json(d/"samples.json",samples)
+            (d/"statement.txt").write_text(txt,encoding="utf-8")
+            self.directory=d
+            return {"statement":txt,"samples":samples,"workspace":d.name}
+        d = self.current()
+        self.practice(data,read_json(d/"problem.json")["url"])
+        language=data.get("language","kotlin")
+        if language not in ("cpp","kotlin"):
+            raise ValueError("Unknown language")
+        txt=(d/"statement.txt").read_text(encoding="utf-8")
+        if action in ("solve","prepare","repair") and not self.model:
+            raise ValueError("Set OPENAI_MODEL and OPENAI_API_KEY locally, then restart")
+        if action=="solve":
+            result=solve(txt,self.model,language)
+            write_json(d/"solution.json",result)
+            return result
+        if action=="prepare":
+            assets=synthesize(self.model,txt)
+            return assets
+        if action=="review":
+            if data.get("reviewed") is not True:
+                raise ValueError("Review oracle, generator and validator first")
+            assets={k:text_field(data,k) for k in ASSETS}
+            for k,v in assets.items():
+                (d/(k+".py")).write_text(v,encoding="utf-8")
+            approve(d)
+            return {"reviewed":True}
+        if action not in ("samples","repair"):
+            raise ValueError("Unknown action")
+        code=text_field(data,"code")
+        timeout=number(data,"timeout",3,1,10)
+        run=d/"executions"/uuid.uuid4().hex
+        run.mkdir(parents=True)
+        source=run/("Main.kt" if language=="kotlin" else "main.cpp")
+        source.write_text(code,encoding="utf-8")
+        if action=="samples":
+            try:
+                results=check_samples(source,read_json(d/"samples.json"),run/"counterexamples",timeout)
+            except CompilationError as e:
+                return {"status":"CE","diagnostic":str(e),"results":[]}
+            return {"status":"LOCAL_PASS" if all(r["verdict"]=="PASS" for r in results) else "FAILED",
+                    "results":results,"counterexamples":evidence(run/"counterexamples")}
+        verify_review(d)
+        for k in ASSETS:
+            if text_field(data,k)!=(d/(k+".py")).read_text(encoding="utf-8"):
+                raise ValueError("Assets changed: review them again")
+        count=number(data,"count",20,1,MAX_CASES)
+        seed=number(data,"seed",42,0,2**53-201)
+        attempts=number(data,"repairs",2,0,5)
+        for name in ("oracle.py","generator.py","validator.py","samples.json","statement.txt","problem.json"):
+            (run/name).write_bytes((d/name).read_bytes())
+        suite=build_suite(run,count,seed,timeout)
+        write_json(run/"suite.json",suite)
+        result=repair_loop(run,suite,language,code,lambda c,f:revise(self.model,language,txt,c,f),attempts,timeout)
+        final=run/f"attempt-{result['attempt']}"
+        history=read_json(run/"history.json")
+        failures=[]
+        for i in range(result["attempt"]+1):
+            for item in evidence(run/f"attempt-{i}"):
+                failures.append(dict(item,attempt=i))
+        return {"status":result["status"],"summary":result,"history":history,
+                "code":(final/source.name).read_text(encoding="utf-8"),"counterexamples":failures[:30]}
+
+
+def evidence(folder):
+    found=[]
+    for p in sorted(folder.glob("*/report.json"))[:30]:
+        found.append({"label":p.parent.name,"report":read_json(p),
+                      **{k:(p.parent/(k+".txt")).read_text(encoding="utf-8")[:12000]
+                         for k in ("input","expected","actual")}})
+    return found
+
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self,*args):
+        pass
+
+    def send(self,status,content,kind):
+        self.send_response(status)
+        self.send_header("Content-Type",kind)
+        self.send_header("Content-Length",str(len(content)))
+        self.send_header("Cache-Control","no-store")
+        self.send_header("X-Content-Type-Options","nosniff")
+        self.send_header("Referrer-Policy","no-referrer")
+        self.send_header("Content-Security-Policy","default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
+        self.end_headers()
+        self.wfile.write(content)
+
+    def reply(self,status,data):
+        self.send(status,json.dumps(data,ensure_ascii=False).encode(),"application/json; charset=utf-8")
+
+    def allowed_host(self):
+        return self.headers.get("Host") in {self.server.authority}
+
+    def do_GET(self):
+        if not self.allowed_host():
+            return self.reply(403,{"error":"Invalid host"})
+        if self.path=="/api/config":
+            return self.reply(200,{"token":self.server.token,"model_configured":bool(self.server.workspace.model and os.getenv("OPENAI_API_KEY"))})
+        files={"/":("index.html","text/html"),"/app.css":("app.css","text/css"),"/app.js":("app.js","text/javascript")}
+        if self.path not in files:
+            return self.reply(404,{"error":"Not found"})
+        file,kind=files[self.path]
+        self.send(200,(STATIC/file).read_bytes(),kind+"; charset=utf-8")
+
+    def do_POST(self):
+        if (not self.allowed_host() or self.headers.get("Origin")!="http://"+self.server.authority
+                or not hmac.compare_digest(self.headers.get("X-CF-Token",""),self.server.token)
+                or self.headers.get("Content-Type","").split(";")[0]!="application/json"):
+            return self.reply(403,{"error":"Invalid local request"})
+        try:
+            size=int(self.headers.get("Content-Length","0"))
+            if not 0<size<=LIMIT:
+                return self.reply(413,{"error":"Invalid request size"})
+            if self.path not in {"/api/"+a for a in ("load","solve","samples","prepare","review","repair")}:
+                return self.reply(404,{"error":"Not found"})
+            data=json.loads(self.rfile.read(size))
+            result=self.server.workspace.dispatch(self.path[5:],data)
+            return self.reply(200,result)
+        except (ValueError,TestingError,KeyError,TypeError) as e:
+            return self.reply(400,{"error":str(e)[:1000]})
+        except Exception as e:
+            # Do not expose SDK messages, headers, filesystem or secrets.
+            return self.reply(502,{"error":"Operation failed ("+type(e).__name__+"). Check local API/Docker configuration."})
+
+
+def make_server(port=8765, root=Path("runs/web")):
+    server=ThreadingHTTPServer(("127.0.0.1",port),Handler)
+    server.authority=f"127.0.0.1:{server.server_port}"
+    server.token=secrets.token_urlsafe(32)
+    server.workspace=Workspace(root)
+    return server
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--port",type=int,default=8765)
+    a=p.parse_args()
+    with make_server(a.port) as server:
+        print("Open http://"+server.authority+" (local practice only)")
+        server.serve_forever()
+
+
+if __name__=="__main__":
+    main()
