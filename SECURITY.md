@@ -7,3 +7,5 @@ Generated programs and test assets are untrusted. The runner uses an unprivilege
 Model output and remote statements are untrusted. Verify candidate logic and independently review oracle/generator/validator. The local budget journal applies to study mode only; ordinary solver/repair calls have bounded output and no SDK retries but no aggregate spending cap. Provider billing may exceed local estimates. Use provider account controls separately.
 
 Report vulnerabilities privately to the repository owner through an appropriate private GitHub channel. Do not include credentials or sensitive data in public issues. No independent penetration test or security certification has been performed.
+
+Local HTTP requests now reject ambiguous framing and have a socket timeout. Non-ASCII invalid tokens are rejected rather than causing a comparison exception. The release workflow requires a successful main-branch push CI on the exact revision, uses job-scoped write permissions and disables checkout credential persistence. These measures do not make the service suitable for remote exposure.

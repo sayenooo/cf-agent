@@ -235,6 +235,8 @@ def evidence(folder):
 
 
 class Handler(BaseHTTPRequestHandler):
+    timeout = 15  # Bound slow local HTTP request reads.
+
     def log_message(self,*args):
         pass
 
@@ -268,10 +270,12 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         if (not self.allowed_host() or self.headers.get("Origin")!="http://"+self.server.authority
-                or not hmac.compare_digest(self.headers.get("X-CF-Token",""),self.server.token)
+                or not hmac.compare_digest(self.headers.get("X-CF-Token","").encode("utf-8"),self.server.token.encode("utf-8"))
                 or self.headers.get("Content-Type","").split(";")[0]!="application/json"):
             return self.reply(403,{"error":"Invalid local request"})
         try:
+            if self.headers.get("Transfer-Encoding") or len(self.headers.get_all("Content-Length", [])) != 1:
+                return self.reply(400,{"error":"Invalid request framing"})
             size=int(self.headers.get("Content-Length","0"))
             if not 0<size<=LIMIT:
                 return self.reply(413,{"error":"Invalid request size"})

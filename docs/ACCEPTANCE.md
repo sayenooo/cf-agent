@@ -15,3 +15,7 @@
 | Publication | Manual workflow requires successful CI for exact SHA; prerelease only |
 
 Do not promote this candidate to a stable release until the relevant unresolved gates are reviewed. No fabricated live metrics. See CI for exact current revision status.
+
+## RC1 follow-up
+
+Chromium installation failed on Ubuntu 26.04; the browser job now uses Ubuntu 24.04. The next run exposed a missing Save workspace DOM element; restored the button and added a static DOM contract test. A fresh complete CI is required. HTTP request framing and token comparison were hardened; the release gate now requires successful main push CI. Live API and independent sandbox security gates remain open.

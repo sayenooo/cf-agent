@@ -50,7 +50,8 @@ class DashboardTests(unittest.TestCase):
                 with urlopen(base+"/api/config",timeout=3) as r:
                     config=json.load(r)
                 for headers in ({"Content-Type":"application/json"},
-                                {"Content-Type":"application/json","Origin":"https://evil.example","X-CF-Token":config["token"]}):
+                                {"Content-Type":"application/json","Origin":"https://evil.example","X-CF-Token":config["token"]},
+                                {"Content-Type":"application/json","Origin":base,"X-CF-Token":"\u00e9"}):
                     with self.assertRaises(HTTPError) as e:
                         urlopen(Request(base+"/api/load",data=b"{}",headers=headers),timeout=3)
                     self.assertEqual(e.exception.code,403)
