@@ -1,36 +1,55 @@
-"""Run C++ samples in a restricted Docker container; never run generated code on the host."""
+"""Unified C++, Kotlin and Python sample / differential testing CLI."""
 import argparse
 import json
-import subprocess
-import tempfile
 from pathlib import Path
+from .testing import TestingError, check_samples, stress
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('directory', type=Path)
+    p.add_argument("directory", type=Path, nargs="?")
+    p.add_argument("--candidate", type=Path)
+    p.add_argument("--oracle", type=Path)
+    p.add_argument("--generator", type=Path)
+    p.add_argument("--count", type=int, default=30)
+    p.add_argument("--seed", type=int, default=1)
+    p.add_argument("--timeout", type=float, default=3)
+    p.add_argument("--output", type=Path)
     args = p.parse_args()
-    source = args.directory / 'main.cpp'
-    samples = json.loads((args.directory / 'samples.json').read_text(encoding='utf-8'))
-    if not samples:
-        raise SystemExit('No sample cases available')
-    with tempfile.TemporaryDirectory() as tmp:
-        path = Path(tmp)
-        (path / 'main.cpp').write_bytes(source.read_bytes())
-        for i, sample in enumerate(samples, 1):
-            (path / 'input.txt').write_text(sample['input'], encoding='utf-8')
-            cmd = ['docker', 'run', '--rm', '--network=none', '--read-only', '--cap-drop=ALL',
-                   '--security-opt=no-new-privileges', '--pids-limit=64', '--memory=512m', '--cpus=1',
-                   '--user=65534:65534', '--tmpfs', '/tmp:rw,exec,nosuid,size=128m',
-                   '--mount', f'type=bind,source={path.resolve()},target=/src,readonly',
-                   'gcc:14', 'bash', '-o', 'pipefail', '-c', 'g++ -std=c++17 -O2 /src/main.cpp -o /tmp/main && timeout 3 /tmp/main </src/input.txt | head -c 65536']
-            path.chmod(0o755)
-            r = subprocess.run(cmd, capture_output=True, timeout=45)
-            ok = r.returncode == 0 and r.stdout.decode(errors='replace').split() == sample['output'].split()
-            print(f'Sample {i}: {"PASS" if ok else "FAIL"}')
-            if not ok:
-                return 1
-    return 0
+    try:
+        candidate = args.candidate
+        if candidate is None and args.directory:
+            sources = [args.directory / name for name in ("main.cpp", "Main.kt", "main.py")
+                       if (args.directory / name).is_file()]
+            if len(sources) != 1:
+                raise TestingError("Choose a source explicitly with --candidate")
+            candidate = sources[0]
+        if candidate is None:
+            raise TestingError("Provide a run directory or --candidate")
+        output = args.output or (args.directory or candidate.parent) / "counterexamples"
+        if args.oracle or args.generator:
+            if not args.oracle or not args.generator:
+                raise TestingError("Stress mode requires both --oracle and --generator")
+            results = stress(candidate, args.oracle, args.generator, args.count,
+                             args.seed, output, args.timeout)
+            labels = [f"Seed {args.seed+i}" for i in range(len(results))]
+        else:
+            if not args.directory:
+                raise TestingError("Sample mode requires a directory containing samples.json")
+            samples = json.loads((args.directory / "samples.json").read_text(encoding="utf-8"))
+            results = check_samples(candidate, samples, output, args.timeout)
+            labels = [f"Sample {i+1}" for i in range(len(results))]
+        for label, result in zip(labels, results):
+            print(f"{label}: {result['verdict']} ({result['elapsed_ms']} ms)")
+        passed = sum(c["verdict"] == "PASS" for c in results)
+        print(f"{passed}/{len(results)} passed; local checks only, not a judge verdict.")
+        if passed != len(results):
+            print(f"Counterexamples: {output}")
+        return 0 if passed == len(results) else 1
+    except (TestingError, OSError, ValueError) as exc:
+        print(f"Testing unavailable: {exc}")
+        return 2
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     raise SystemExit(main())

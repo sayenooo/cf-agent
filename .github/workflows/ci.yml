@@ -12,3 +12,29 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -v
       - run: python -m compileall -q cf_agent
+  docker-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: docker build -f Dockerfile.testing -t cf-agent-testing:0.2 .
+      - run: python -m cf_agent.check examples/sum --candidate examples/sum/main.cpp
+      - run: python -m cf_agent.check examples/sum --candidate examples/sum/Main.kt
+      - run: python -m cf_agent.check --candidate examples/sum/Main.kt --oracle examples/sum/oracle.py --generator examples/sum/generator.py --count 5 --seed 42 --output /tmp/cf-correct
+      - name: Detect known wrong solution
+        run: |
+          set +e
+          python -m cf_agent.check --candidate examples/sum/buggy.py --oracle examples/sum/oracle.py --generator examples/sum/generator.py --count 5 --seed 42 --output /tmp/cf-buggy
+          code=$?
+          set -e
+          test "$code" -eq 1
+          test -f /tmp/cf-buggy/seed-42/report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: counterexamples
+          path: /tmp/cf-buggy
+          if-no-files-found: ignore
