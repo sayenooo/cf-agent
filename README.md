@@ -2,7 +2,7 @@
 
 Independent competitive programming practice assistant. Local web dashboard and Python CLI for public Codeforces profile analytics, statement retrieval, AI candidate generation, and isolated C++, Kotlin and Python sample and differential checks.
 
-## Web dashboard (v0.4)
+## Web dashboard (v0.5)
 
 After cloning the repository and installing requirements, start the local server:
 
@@ -12,6 +12,10 @@ python -m cf_agent.dashboard
 ```
 
 Open http://127.0.0.1:8765 in your browser. Choose a completed Codeforces problem, confirm independent practice, and load its statement and official samples. If fetching the statement fails, use the manual fallback with official samples. Contest verification still uses the public API. Paste your own source or generate it with configured OpenAI credentials. Run official sample checks, then generate or paste test assets, review them, and run differential tests with bounded repair. Each execution is archived in runs/web. The current workspace is in memory; restarting or refreshing the browser requires loading a new workspace. OpenAI credentials remain in the local environment, not the browser. Manual load, sample checks and reviewed stress tests with zero repairs work without OpenAI credentials; generation and model-based repair require them. Never expose this local server via a public tunnel or reverse proxy. No automatic submission.
+
+## Personal training dashboard
+
+Click Refresh profile with the default handle dearsaya, or enter another public handle. No credentials required. The report paginates up to 10,000 public submissions, deduplicates problem IDs and distinguishes accepted submissions from unique solved problems. It includes verdicts, rating history, recent submissions and tag-level progress. A weakness signal requires at least three distinct attempted problems, at least two unresolved, and a solve rate below 60%; overlapping tags and self-selected tasks prevent this from being a mastery assessment. If there is insufficient evidence, broad foundations are used. The target defaults to rating, median solved rating or 800 for an empty history; override it with a rating and optional exact Codeforces tag. Recommendations exclude solved IDs in retrieved history, filter to finished contests and prefer previously attempted problems and focus topics. History cap is disclosed. No submission or contest participation is performed. Data is fetched on demand; catalog cached in memory for 15 minutes. Live API connectivity depends on Codeforces.
 
 ## Quick start (PowerShell)
 

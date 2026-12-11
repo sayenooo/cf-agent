@@ -5,7 +5,7 @@ const assets=["oracle","generator","validator"];
 function text(id,value){$(id).textContent=value}
 function notice(s){text("notice",s)}
 function sync(){
-  for(const id of ["load","manual"]) $(id).disabled=busy||!token;
+  for(const id of ["load","manual","refreshTraining"]) $(id).disabled=busy||!token;
   for(const id of ["solve","prepare"]) $(id).disabled=busy||!loaded||!configured;
   $("test").disabled=busy||!loaded;
   $("approve").disabled=busy||!loaded||!$("reviewed").checked;
@@ -73,3 +73,46 @@ $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("code").va
 $("save").onclick=()=>{const a=document.createElement("a"),url=URL.createObjectURL(new Blob([$("code").value],{type:"text/plain"}));a.href=url;a.download=$("language").value==="kotlin"?"Main.kt":"main.cpp";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 fetch("/api/config").then(r=>r.json()).then(c=>{token=c.token;configured=c.model_configured;if(!configured)$("repairs").value="0";text("apiState",configured?"AI configured":"Manual mode · API not configured");sync()}).catch(()=>notice("Local server unavailable"));
 sync();
+
+function el(tag,value,cls){const x=document.createElement(tag);if(value!==undefined)x.textContent=value;if(cls)x.className=cls;return x}
+function renderTraining(r){
+  text("trainingStatus",r.handle+" · "+(r.history_complete?"History fetched":"History capped; totals are partial")+" · "+new Date(r.generated_at).toLocaleString());
+  text("rating",r.rating===null?"Unrated":r.rating);text("uniqueSolved",r.distinct_solved);
+  text("attempted",r.distinct_attempted);text("submissions",r.submissions);
+  text("focusTopics",r.focus_topics.length?"Focus: "+r.focus_topics.join(", "):"No strong weakness signal yet. Build a broad foundation.");
+  const topics=$("topics");topics.replaceChildren();
+  r.topics.slice(0,12).forEach(t=>{
+    const row=el("div",undefined,"topic-row");row.append(el("span",t.tag+" · "+t.solved+"/"+t.attempted+" solved"));
+    const bar=document.createElement("progress");bar.max=t.attempted;bar.value=t.solved;
+    row.append(bar,el("small",t.unresolved+" unresolved / "+t.failed_submissions+" failed submissions"));topics.append(row)
+  });
+  if(!r.topics.length)topics.append(el("p","No completed attempts in the retrieved history.","muted"));
+  const chart=$("ratingChart");chart.replaceChildren();
+  if(r.ratings.length){
+    const ns="http://www.w3.org/2000/svg", vals=r.ratings.map(x=>x.rating);
+    const lo=Math.min(...vals)-50,hi=Math.max(...vals)+50;
+    const xy=vals.map((v,i)=>[15+i*330/Math.max(1,vals.length-1),145-(v-lo)*130/(hi-lo)]);
+    const poly=document.createElementNS(ns,"polyline");
+    poly.setAttribute("points",xy.map(p=>p.join(",")).join(" "));poly.setAttribute("fill","none");poly.setAttribute("stroke","#d7fa64");poly.setAttribute("stroke-width","2");chart.append(poly);
+    const dot=document.createElementNS(ns,"circle");dot.setAttribute("cx",xy.at(-1)[0]);dot.setAttribute("cy",xy.at(-1)[1]);dot.setAttribute("r","4");dot.setAttribute("fill","#d7fa64");chart.append(dot);
+    text("ratingNote",vals[0]+" → "+vals.at(-1)+" · "+vals.length+" rating updates");
+  }else{text("ratingNote","No rated contests in public history.")}
+  const verdicts=$("verdicts");verdicts.replaceChildren();
+  Object.entries(r.verdicts).sort((a,b)=>b[1]-a[1]).forEach(([k,v])=>line(verdicts,k,String(v),k==="OK"));
+  text("recommendNote","Target "+r.target_rating+" · "+r.recommendation_note+" Only completed contests.");
+  const rec=$("recommendations");rec.replaceChildren();
+  for(const p of r.recommendations){
+    const row=el("div",undefined,"practice-row"),left=el("div");
+    left.append(el("strong",p.id+" · "+p.name),el("p",p.reason+" · "+p.tags.join(", "),"muted"));
+    const right=el("div",undefined,"practice-actions"),rating=el("span",String(p.rating),"pill"),button=el("button","Use in workspace","secondary");
+    button.onclick=()=>{if(busy)return;$("url").value=p.url;$("workspace").scrollIntoView({behavior:"smooth"});notice("Confirm independent practice and load the task.")};
+    right.append(rating,button);row.append(left,right);rec.append(row)
+  }
+  if(!r.recommendations.length)rec.append(el("p","No matching tasks. Try a different topic or target rating.","muted"));
+  const recent=$("recentSubmissions");recent.replaceChildren();
+  r.recent.forEach(s=>line(recent,s.problem+" · "+s.language,s.verdict,s.verdict==="OK"))
+}
+$("refreshTraining").onclick=async()=>{
+  const target=$("targetRating").value.trim(),r=await call("training",{handle:$("handle").value.trim(),target:target?Number(target):null,topic:$("topic").value.trim()});
+  if(r)renderTraining(r)
+};
