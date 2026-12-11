@@ -19,3 +19,5 @@ Do not promote this candidate to a stable release until the relevant unresolved 
 ## RC1 follow-up
 
 Chromium installation failed on Ubuntu 26.04; the browser job now uses Ubuntu 24.04. The next run exposed a missing Save workspace DOM element; restored the button and added a static DOM contract test. A fresh complete CI is required. HTTP request framing and token comparison were hardened; the release gate now requires successful main push CI. Live API and independent sandbox security gates remain open.
+
+The next CI passed the Chromium smoke test and 61 unit tests (261 audited cases). Docker failed during the external Kotlin compiler download with HTTP 403, before candidate execution. Bounded retries and verification against the upstream SHA-256 asset have been added. This requires another complete CI and does not guarantee external service availability.
