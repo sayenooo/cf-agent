@@ -5,19 +5,20 @@ const assets=["oracle","generator","validator"];
 function text(id,value){$(id).textContent=value}
 function notice(s){text("notice",s)}
 function sync(){
-  for(const id of ["load","manual","refreshTraining","refreshSessions","refreshBench"]) $(id).disabled=busy||!token;
+  for(const id of ["load","manual","refreshTraining","refreshSessions","refreshBench","diagnose"]) $(id).disabled=busy||!token;
   for(const id of ["solve","prepare"]) $(id).disabled=busy||!loaded||!configured;
-  $("test").disabled=busy||!loaded;
+  $("test").disabled=busy||!loaded||($("backend").value==="wsl"&&!$("trustedCode").checked);
+  $("backend").disabled=busy;$("trustedCode").disabled=busy||$("backend").value!=="wsl";
   $("saveDraft").disabled=busy||!loaded;
   $("approve").disabled=busy||!loaded||!$("reviewed").checked;
-  $("repair").disabled=busy||!loaded||!reviewed||(!configured&&Number($("repairs").value)!==0);
+  $("repair").disabled=busy||!loaded||$("backend").value==="wsl"||!reviewed||(!configured&&Number($("repairs").value)!==0);
   $("language").disabled=busy;
   for(const id of ["code","url","practice","reviewed",...assets]) $(id).disabled=busy;
 }
 function invalidate(){reviewed=false;$("reviewed").checked=false;text("reviewState","Not reviewed");sync()}
 function payload(){return {workspace,practice:$("practice").checked,language:$("language").value,code:$("code").value,
  timeout:Number($("timeout").value),count:Number($("count").value),seed:Number($("seed").value),
- repairs:Number($("repairs").value),reviewed:$("reviewed").checked,
+ repairs:Number($("repairs").value),backend:$("backend").value,trusted_code:$("trustedCode").checked,reviewed:$("reviewed").checked,
  ...Object.fromEntries(assets.map(k=>[k,$(k).value]))}}
 async function call(action,data){
   if(busy)return;
@@ -35,7 +36,7 @@ async function load(manual){
   if(manual){try{data.statement=$("manualStatement").value;data.samples=JSON.parse($("manualSamples").value)}catch(e){notice("Invalid samples JSON");return}}
   if(loaded&&!await persistDraft())return;
   const out=await call("load",data);if(!out)return;
-  workspace=out.workspace;loaded=true;text("workspaceId",out.workspace.slice(0,8));text("statement",out.statement);
+  workspace=out.workspace;loaded=true;$("trustedCode").checked=false;text("workspaceId",out.workspace.slice(0,8));text("statement",out.statement);
   text("samples",JSON.stringify(out.samples,null,2));$("problemView").open=true;
   $("code").value="";assets.forEach(k=>$(k).value="");invalidate();
   text("explanation","Generate a solution to see reasoning here.");text("rationale","");
@@ -61,16 +62,16 @@ function show(out){
   if(!failures.children.length)text("failures","No counterexamples in this report.");
 }
 $("load").onclick=()=>load(false);$("manual").onclick=()=>load(true);
-$("language").onchange=()=>{text("langMetric",$("language").value==="kotlin"?"Kotlin":"C++17");text("verdict","Not tested");text("passed","—")};
-$("code").oninput=()=>{text("verdict","Not tested");text("passed","—")};
-$("solve").onclick=async()=>{const out=await call("solve",payload());if(out){$("code").value=out.code;text("explanation",out.explanation+"\n\nProof\n"+out.proof+"\n\nComplexity\n"+out.complexity);text("verdict","Not tested");text("passed","—");await refreshRuns()}};
-$("test").onclick=async()=>{const out=await call("samples",payload());if(out){show(out);await refreshRuns()}};
+$("language").onchange=()=>{$("trustedCode").checked=false;sync();text("langMetric",$("language").value==="kotlin"?"Kotlin":"C++17");text("verdict","Not tested");text("passed","—")};
+$("code").oninput=()=>{$("trustedCode").checked=false;sync();text("verdict","Not tested");text("passed","—")};
+$("solve").onclick=async()=>{const out=await call("solve",payload());if(out){$("trustedCode").checked=false;$("code").value=out.code;sync();text("explanation",out.explanation+"\n\nProof\n"+out.proof+"\n\nComplexity\n"+out.complexity);text("verdict","Not tested");text("passed","—");await refreshRuns()}};
+$("test").onclick=async()=>{const out=await call("samples",payload());if(out){$("trustedCode").checked=false;sync();show(out);await refreshRuns()}};
 $("prepare").onclick=async()=>{const out=await call("prepare",payload());if(out){assets.forEach(k=>$(k).value=out[k]);text("rationale",out.rationale);invalidate()}};
 assets.forEach(k=>$(k).oninput=invalidate);
 $("repairs").oninput=sync;
 $("reviewed").onchange=()=>{if(!$("reviewed").checked)reviewed=false;text("reviewState",reviewed?"Reviewed":"Not reviewed");sync()};
 $("approve").onclick=async()=>{const out=await call("review",payload());if(out){reviewed=true;text("reviewState","Reviewed");sync()}};
-$("repair").onclick=async()=>{const out=await call("repair",payload());if(out){$("code").value=out.code;show(out);await refreshRuns()}};
+$("repair").onclick=async()=>{const out=await call("repair",payload());if(out){$("trustedCode").checked=false;$("code").value=out.code;sync();show(out);await refreshRuns()}};
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("code").value);notice("Code copied")}catch(e){notice("Clipboard unavailable; select and copy the source manually")}};
 $("save").onclick=()=>{const a=document.createElement("a"),url=URL.createObjectURL(new Blob([$("code").value],{type:"text/plain"}));a.href=url;a.download=$("language").value==="kotlin"?"Main.kt":"main.cpp";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 fetch("/api/config").then(r=>r.json()).then(c=>{token=c.token;configured=c.model_configured;if(!configured)$("repairs").value="0";text("apiState",configured?"AI configured":"Manual mode · API not configured");sync();return refreshLibrary(true)}).catch(()=>notice("Local server unavailable"));
@@ -150,7 +151,7 @@ async function restoreSession(id,save=true){
   if(busy)return;
   if(save&&loaded&&!await persistDraft())return;
   const out=await call("restore",{id});if(!out)return;
-  workspace=out.workspace;loaded=true;$("url").value=out.url;
+  workspace=out.workspace;loaded=true;$("trustedCode").checked=false;$("url").value=out.url;
   $("practice").checked=false;text("workspaceId",workspace.slice(0,8));
   text("statement",out.statement);text("samples",JSON.stringify(out.samples,null,2));
   $("problemView").open=true;
@@ -236,3 +237,11 @@ function renderStudies(studies){
     host.append(details)
   }
 }
+
+$("backend").onchange=()=>{$("trustedCode").checked=false;text("backendState",$("backend").value==="wsl"?"WSL · NOT isolated":"Docker · isolated");sync()};
+$("trustedCode").onchange=sync;
+$("diagnose").onclick=async()=>{
+  const d=await call("diagnostics",{});if(!d)return;
+  text("environmentNote",["Docker: "+(d.docker?"ready":"not ready"),"WSL/Python: "+(d.wsl&&d.python?"ready":"not ready"),"C++: "+(d.cpp?"ready":"install g++"),"Kotlin: "+(d.kotlin?"ready":"install Kotlin/JDK")].join(" · "));
+  if(!d.docker&&d.wsl){$("backend").value="wsl";$("backend").onchange();if(d.cpp&&!d.kotlin){$("language").value="cpp";$("language").onchange()}}
+};

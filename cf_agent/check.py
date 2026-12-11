@@ -3,6 +3,7 @@ import argparse
 import json
 from pathlib import Path
 from .testing import TestingError, check_samples, stress
+from .wsl_runner import trusted_runner
 
 
 def main():
@@ -15,8 +16,11 @@ def main():
     p.add_argument("--seed", type=int, default=1)
     p.add_argument("--timeout", type=float, default=3)
     p.add_argument("--output", type=Path)
+    p.add_argument("--backend",choices=["docker","wsl"],default="docker")
+    p.add_argument("--trusted-code",action="store_true",help="All candidate/oracle/generator sources manually reviewed; WSL is not isolated")
     args = p.parse_args()
     try:
+        options={"runner":trusted_runner(args.trusted_code)} if args.backend=="wsl" else {}
         candidate = args.candidate
         if candidate is None and args.directory:
             sources = [args.directory / name for name in ("main.cpp", "Main.kt", "main.py")
@@ -31,18 +35,18 @@ def main():
             if not args.oracle or not args.generator:
                 raise TestingError("Stress mode requires both --oracle and --generator")
             results = stress(candidate, args.oracle, args.generator, args.count,
-                             args.seed, output, args.timeout)
+                             args.seed, output, args.timeout, **options)
             labels = [f"Seed {args.seed+i}" for i in range(len(results))]
         else:
             if not args.directory:
                 raise TestingError("Sample mode requires a directory containing samples.json")
             samples = json.loads((args.directory / "samples.json").read_text(encoding="utf-8"))
-            results = check_samples(candidate, samples, output, args.timeout)
+            results = check_samples(candidate, samples, output, args.timeout, **options)
             labels = [f"Sample {i+1}" for i in range(len(results))]
         for label, result in zip(labels, results):
             print(f"{label}: {result['verdict']} ({result['elapsed_ms']} ms)")
         passed = sum(c["verdict"] == "PASS" for c in results)
-        print(f"{passed}/{len(results)} passed; local checks only, not a judge verdict.")
+        print(f"{passed}/{len(results)} passed; backend={args.backend}; local checks only, not a judge verdict.")
         if passed != len(results):
             print(f"Counterexamples: {output}")
         return 0 if passed == len(results) else 1

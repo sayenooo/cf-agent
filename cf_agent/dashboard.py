@@ -14,6 +14,7 @@ from .training import training_report
 from .storage import Store
 from .ablation import list_reports, list_studies
 from .testing import check_samples, MAX_CASES, TestingError, CompilationError
+from .wsl_runner import diagnose, trusted_runner
 
 STATIC = Path(__file__).with_name("web")
 ASSETS = ("oracle", "generator", "validator")
@@ -88,6 +89,8 @@ class Workspace:
             self.lock.release()
 
     def perform(self, action, data):
+        if action=="diagnostics":
+            return diagnose()
         if action=="benchmarks":
             return {"reports":list_reports(self.root.parent/"benchmarks"),"studies":list_studies(self.root.parent/"studies")}
         if action == "training":
@@ -174,6 +177,12 @@ class Workspace:
             return {"reviewed":True}
         if action not in ("samples","repair"):
             raise ValueError("Unknown action")
+        backend=data.get("backend","docker")
+        if backend not in ("docker","wsl"):
+            raise ValueError("Unknown testing backend")
+        if backend=="wsl" and action!="samples":
+            raise ValueError("Automatic repair and stress in the dashboard require Docker")
+        runner=trusted_runner(data.get("trusted_code")) if backend=="wsl" else None
         code=text_field(data,"code")
         timeout=number(data,"timeout",3,1,10)
         run=d/"executions"/uuid.uuid4().hex
@@ -182,11 +191,11 @@ class Workspace:
         source.write_text(code,encoding="utf-8")
         if action=="samples":
             try:
-                results=check_samples(source,read_json(d/"samples.json"),run/"counterexamples",timeout)
+                results=check_samples(source,read_json(d/"samples.json"),run/"counterexamples",timeout,**({"runner":runner} if runner else {}))
             except CompilationError as e:
-                return {"status":"CE","diagnostic":str(e),"results":[]}
+                return {"status":"CE","backend":backend,"diagnostic":str(e),"results":[]}
             return {"status":"LOCAL_PASS" if all(r["verdict"]=="PASS" for r in results) else "FAILED",
-                    "results":results,"counterexamples":evidence(run/"counterexamples")}
+                    "backend":backend,"results":results,"counterexamples":evidence(run/"counterexamples")}
         if self.reviewed_workspace != d.name:
             raise ValueError("Review assets again after restoring a workspace")
         verify_review(d)
@@ -279,7 +288,7 @@ class Handler(BaseHTTPRequestHandler):
             size=int(self.headers.get("Content-Length","0"))
             if not 0<size<=LIMIT:
                 return self.reply(413,{"error":"Invalid request size"})
-            if self.path not in {"/api/"+a for a in ("load","solve","samples","prepare","review","repair","training","sessions","restore","save-draft","runs","execution","benchmarks")}:
+            if self.path not in {"/api/"+a for a in ("load","solve","samples","prepare","review","repair","training","sessions","restore","save-draft","runs","execution","benchmarks","diagnostics")}:
                 return self.reply(404,{"error":"Not found"})
             data=json.loads(self.rfile.read(size))
             result=self.server.workspace.dispatch(self.path[5:],data)
@@ -302,9 +311,13 @@ def make_server(port=8765, root=Path("runs/web")):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--port",type=int,default=8765)
+    p.add_argument("--open-browser",action="store_true")
     a=p.parse_args()
     with make_server(a.port) as server:
         print("Open http://"+server.authority+" (local practice only)")
+        if a.open_browser:
+            import webbrowser
+            webbrowser.open("http://"+server.authority)
         server.serve_forever()
 
 

@@ -16,7 +16,25 @@ CF-Agent combines algorithmic reasoning, isolated code testing, reviewed self-co
 
 **No live AI quality, latency or cost measurements are claimed.** See [evaluation report](benchmarks/REPORT_V2.md), [acceptance](docs/ACCEPTANCE.md) and current CI.
 
-## Quick start (Windows PowerShell)
+## Windows quick start — no Docker required
+
+With Python 3 installed, run `start.cmd` (or `.\start.cmd` in PowerShell). It creates a local virtual environment, installs Python dependencies, prints environment diagnostics and opens the dashboard. Docker is optional for manual sample testing.
+
+For WSL sample checks, install Ubuntu/WSL and its compiler tools (inside Ubuntu):
+
+```bash
+sudo apt update
+sudo apt install -y python3 g++
+```
+
+In the dashboard select **WSL (trusted code only)**, choose C++17, load a finished practice problem, paste your manually reviewed source, explicitly confirm trust, and run samples. Kotlin requires an installed `kotlinc` and Java in WSL. Check environment shows availability. WSL can access your files and network and is NOT a sandbox. Never run unreviewed generated code there. Automatic repair and model evaluation still require Docker; no unsafe fallback.
+
+CLI manual samples or stress (all supplied sources must be trusted):
+```powershell
+py -m cf_agent.check examples/sum --candidate examples/sum/main.cpp --backend wsl --trusted-code
+```
+
+## Docker-enabled setup (optional)
 
 ```powershell
 git clone https://github.com/sayenooo/cf-agent.git
