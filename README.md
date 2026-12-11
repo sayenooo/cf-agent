@@ -45,12 +45,24 @@ Supply an independently reviewed oracle and a generator that reads one integer s
 .\.venv\Scripts\python -m cf_agent.check --candidate examples/sum/buggy.py --oracle examples/sum/oracle.py --generator examples/sum/generator.py --count 20 --seed 42
 ```
 
-The second command intentionally detects a wrong solution. Failed inputs, expected/actual output and seed metadata are saved under counterexamples/ (or --output). Oracle or generator errors abort rather than claiming candidate failure. Replay the same seed/count to reproduce. No automatic shrinking or oracle synthesis yet. Token comparison is unsuitable for interactive, floating-tolerance or special-judge tasks. A passing run is not an Accepted verdict.
+The second command intentionally detects a wrong solution. Failed inputs, expected/actual output and seed metadata are saved under counterexamples/ (or --output). Oracle or generator errors abort rather than claiming candidate failure. Replay the same seed/count to reproduce. See the repair workflow below for reviewed oracle synthesis and bounded shrinking. Token comparison is unsuitable for interactive, floating-tolerance or special-judge tasks. A passing run is not an Accepted verdict.
+
+## Self-correction (v0.3)
+
+For deterministic unique-answer practice problems only. Prepare drafts, inspect all three generated test assets, then attest review. Review is bound to exact file hashes. The oracle must match official samples and the generator must pass the reviewed validator.
+
+```powershell
+python -m cf_agent.repair prepare https://codeforces.com/problemset/problem/4/A runs/4A-repair --practice
+python -m cf_agent.repair review runs/4A-repair --practice --reviewed
+python -m cf_agent.repair run runs/4A-repair --practice --language kotlin --count 20 --seed 42 --repairs 2
+```
+
+Prepare and model-based repair require OPENAI_API_KEY and OPENAI_MODEL. The repair budget is capped at five revisions. Each attempt preserves source, diagnostics, counterexamples and summary. Shrinking tries smaller valid inputs, recalculates the oracle answer, and rechecks the same failure class. Reduced inputs are added to regression tests. Infrastructure and oracle errors stop the loop. Compilation failures can trigger repair. The generated validator and oracle are fallible; human review is mandatory. No guarantee of minimality, global correctness or judge acceptance. Do not use on active or virtual contests.
 
 ## Scope and development
 
 Independent practice only, never during active or virtual competitions. Explicit confirmation and a finished contest verified through public API are required. No automatic submission.
 
-Run `python -m unittest discover -s tests -v`. Live API and Docker integration checks remain pending. Roadmap: counterexample minimization, reviewed oracle synthesis, debugging and dashboard. CI includes Docker smoke tests; live Codeforces/OpenAI checks are separate.
+Run `python -m unittest discover -s tests -v`. v0.2 Docker integration passed. v0.3 adds reviewed oracle synthesis and bounded repair; live model integration remains unverified. Roadmap: model integration evaluation and dashboard. CI includes Docker smoke tests; live Codeforces/OpenAI checks are separate.
 
 [Codeforces API](https://codeforces.com/apiHelp) · [OpenAI API](https://developers.openai.com/api/reference/)

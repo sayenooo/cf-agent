@@ -13,6 +13,10 @@ class TestingError(RuntimeError):
     pass
 
 
+class CompilationError(TestingError):
+    pass
+
+
 def language_for(path):
     try:
         return {".cpp": "cpp", ".kt": "kotlin", ".py": "python"}[Path(path).suffix.lower()]
@@ -57,7 +61,7 @@ def run_batch(source, inputs, timeout=3.0, image=IMAGE):
     try:
         report = json.loads(result.stdout)
         if report["compile"]["status"] != "OK":
-            raise TestingError("Compilation failed: " + report["compile"]["stderr"][-2000:])
+            raise CompilationError("Compilation failed: " + report["compile"]["stderr"][-2000:])
         cases = report["results"]
         if len(cases) != len(inputs) or any(c["status"] not in {"OK","TLE","RE","OLE"}
                                                or not isinstance(c["stdout"], str) for c in cases):
