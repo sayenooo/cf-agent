@@ -46,3 +46,15 @@ class StorageTests(unittest.TestCase):
             self.assertEqual(r2["draft"]["code"],"fun main() {}")
             self.assertEqual(r2["statement"],"test")
             self.assertEqual(w2.dispatch("sessions",{})["active"],sid)
+
+    def test_review_reset_after_restore(self):
+        with tempfile.TemporaryDirectory() as tmp,patch("cf_agent.dashboard.require_practice"):
+            w=Workspace(Path(tmp))
+            r=w.dispatch("load",{"url":"https://codeforces.com/problemset/problem/4/A","practice":True,
+                 "manual":True,"statement":"test","samples":[{"input":"8","output":"YES"}]})
+            sid=r["workspace"]
+            assets={"oracle":"print('YES')","generator":"print(8)","validator":"print('VALID')"}
+            w.dispatch("review",{"workspace":sid,"practice":True,"reviewed":True,**assets})
+            w.dispatch("restore",{"id":sid})
+            with self.assertRaisesRegex(ValueError,"Review assets again"):
+                w.dispatch("repair",{"workspace":sid,"practice":True,"code":"fun main() {}","repairs":0,**assets})

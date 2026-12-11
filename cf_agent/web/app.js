@@ -133,14 +133,14 @@ async function refreshRuns(){
 }
 function renderRuns(runs){
   const list=$("runList");list.replaceChildren();
-  $("historicalCode").hidden=true;
+  $("historicalCode").hidden=true;$("historicalResult").hidden=true;
   for(const r of runs){
     const row=el("div",undefined,"practice-row"),left=el("div");
     left.append(el("strong",r.kind+" · "+r.status),el("p",r.language+" · "+new Date(r.created).toLocaleString(),"muted"));
     const btn=el("button","View record","secondary");
     btn.onclick=async()=>{const out=await call("execution",{workspace,id:r.id});if(out){
       $("historicalCode").hidden=false;text("historicalCode",out.source);
-      if(out.result.status)show(out.result);else notice("Saved generated source. Current editor unchanged.");
+      $("historicalResult").hidden=false;text("historicalResult",JSON.stringify(out.result,null,2));notice("Historical record opened. Current editor and verdict unchanged.");
     }};
     row.append(left,btn);list.append(row)
   }

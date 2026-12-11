@@ -50,6 +50,7 @@ class Workspace:
         if active:
             self.store.get(active)
             self.directory=self.root/active
+        self.reviewed_workspace = None
         self.lock = threading.Lock()
         self.language = "kotlin"
         self.model = os.getenv("OPENAI_MODEL", "")
@@ -76,6 +77,9 @@ class Workspace:
                 source=result.get("code",data.get("code",""))
                 draft=self.store.get(sid)["draft"]
                 draft.update(language=language,code=source)
+                for k in ("timeout","count","seed","repairs"):
+                    if type(data.get(k)) is int:
+                        draft[k]=data[k]
                 self.store.save(sid,draft)
                 self.store.record(sid,action,language,source,result)
             return result
@@ -97,6 +101,7 @@ class Workspace:
                 raise ValueError("Workspace files missing")
             self.store.select(sid)
             self.directory=d
+            self.reviewed_workspace=None
             return self.restore_data(row)
         if action in ("save-draft","runs","execution"):
             d=self.current()
@@ -129,6 +134,7 @@ class Workspace:
             write_json(d/"samples.json",samples)
             (d/"statement.txt").write_text(txt,encoding="utf-8")
             self.store.register(d.name,url)
+            self.reviewed_workspace=None
             self.directory=d
             return {"statement":txt,"samples":samples,"workspace":d.name,"url":url}
         d = self.current()
@@ -158,6 +164,7 @@ class Workspace:
             for k,v in assets.items():
                 (d/(k+".py")).write_text(v,encoding="utf-8")
             approve(d)
+            self.reviewed_workspace=d.name
             draft=self.store.get(d.name)["draft"]
             draft.update(assets)
             self.store.save(d.name,draft)
@@ -177,6 +184,8 @@ class Workspace:
                 return {"status":"CE","diagnostic":str(e),"results":[]}
             return {"status":"LOCAL_PASS" if all(r["verdict"]=="PASS" for r in results) else "FAILED",
                     "results":results,"counterexamples":evidence(run/"counterexamples")}
+        if self.reviewed_workspace != d.name:
+            raise ValueError("Review assets again after restoring a workspace")
         verify_review(d)
         for k in ASSETS:
             if text_field(data,k)!=(d/(k+".py")).read_text(encoding="utf-8"):
@@ -193,6 +202,10 @@ class Workspace:
         result=repair_loop(run,suite,language,code,lambda c,f:revise(self.model,language,txt,c,f),attempts,timeout)
         final=run/f"attempt-{result['attempt']}"
         history=read_json(run/"history.json")
+        for item in history:
+            revision=run/f"attempt-{item['attempt']}"/"revision.json"
+            if revision.is_file():
+                item["diagnosis"]=read_json(revision).get("diagnosis","")
         failures=[]
         for i in range(result["attempt"]+1):
             for item in evidence(run/f"attempt-{i}"):
