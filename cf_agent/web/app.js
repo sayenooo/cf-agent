@@ -1,6 +1,6 @@
 "use strict";
 const $ = id => document.getElementById(id);
-let token="", loaded=false, busy=false, reviewed=false, configured=false;
+let token="", workspace="", loaded=false, busy=false, reviewed=false, configured=false;
 const assets=["oracle","generator","validator"];
 function text(id,value){$(id).textContent=value}
 function notice(s){text("notice",s)}
@@ -9,12 +9,12 @@ function sync(){
   for(const id of ["solve","prepare"]) $(id).disabled=busy||!loaded||!configured;
   $("test").disabled=busy||!loaded;
   $("approve").disabled=busy||!loaded||!$("reviewed").checked;
-  $("repair").disabled=busy||!loaded||!reviewed||!configured;
+  $("repair").disabled=busy||!loaded||!reviewed||(!configured&&Number($("repairs").value)!==0);
   $("language").disabled=busy;
   for(const id of ["code","url","practice","reviewed",...assets]) $(id).disabled=busy;
 }
 function invalidate(){reviewed=false;$("reviewed").checked=false;text("reviewState","Not reviewed");sync()}
-function payload(){return {practice:$("practice").checked,language:$("language").value,code:$("code").value,
+function payload(){return {workspace,practice:$("practice").checked,language:$("language").value,code:$("code").value,
  timeout:Number($("timeout").value),count:Number($("count").value),seed:Number($("seed").value),
  repairs:Number($("repairs").value),reviewed:$("reviewed").checked,
  ...Object.fromEntries(assets.map(k=>[k,$(k).value]))}}
@@ -33,7 +33,7 @@ async function load(manual){
   let data={...payload(),url:$("url").value,manual};
   if(manual){try{data.statement=$("manualStatement").value;data.samples=JSON.parse($("manualSamples").value)}catch(e){notice("Invalid samples JSON");return}}
   const out=await call("load",data);if(!out)return;
-  loaded=true;text("workspaceId",out.workspace.slice(0,8));text("statement",out.statement);
+  workspace=out.workspace;loaded=true;text("workspaceId",out.workspace.slice(0,8));text("statement",out.statement);
   text("samples",JSON.stringify(out.samples,null,2));$("problemView").open=true;
   $("code").value="";assets.forEach(k=>$(k).value="");invalidate();
   text("explanation","Generate a solution to see reasoning here.");text("rationale","");
@@ -65,10 +65,11 @@ $("solve").onclick=async()=>{const out=await call("solve",payload());if(out){$("
 $("test").onclick=async()=>{const out=await call("samples",payload());if(out)show(out)};
 $("prepare").onclick=async()=>{const out=await call("prepare",payload());if(out){assets.forEach(k=>$(k).value=out[k]);text("rationale",out.rationale);invalidate()}};
 assets.forEach(k=>$(k).oninput=invalidate);
+$("repairs").oninput=sync;
 $("reviewed").onchange=()=>{if(!$("reviewed").checked)reviewed=false;text("reviewState",reviewed?"Reviewed":"Not reviewed");sync()};
 $("approve").onclick=async()=>{const out=await call("review",payload());if(out){reviewed=true;text("reviewState","Reviewed");sync()}};
 $("repair").onclick=async()=>{const out=await call("repair",payload());if(out){$("code").value=out.code;show(out)}};
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("code").value);notice("Code copied")}catch(e){notice("Clipboard unavailable; select and copy the source manually")}};
 $("save").onclick=()=>{const a=document.createElement("a"),url=URL.createObjectURL(new Blob([$("code").value],{type:"text/plain"}));a.href=url;a.download=$("language").value==="kotlin"?"Main.kt":"main.cpp";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
-fetch("/api/config").then(r=>r.json()).then(c=>{token=c.token;configured=c.model_configured;text("apiState",configured?"AI configured":"Manual mode · API not configured");sync()}).catch(()=>notice("Local server unavailable"));
+fetch("/api/config").then(r=>r.json()).then(c=>{token=c.token;configured=c.model_configured;if(!configured)$("repairs").value="0";text("apiState",configured?"AI configured":"Manual mode · API not configured");sync()}).catch(()=>notice("Local server unavailable"));
 sync();

@@ -18,6 +18,8 @@ LIMIT = 2 * 1024 * 1024
 
 
 def text_field(data, key, limit=262144, empty=False):
+    if not isinstance(data, dict):
+        raise ValueError("Expected an object")
     value = data.get(key, "")
     if not isinstance(value, str) or len(value.encode()) > limit or (not empty and not value.strip()):
         raise ValueError("Invalid " + key)
@@ -82,12 +84,14 @@ class Workspace:
             self.directory=d
             return {"statement":txt,"samples":samples,"workspace":d.name}
         d = self.current()
+        if data.get("workspace") != d.name:
+            raise ValueError("Workspace changed or expired; reload this problem")
         self.practice(data,read_json(d/"problem.json")["url"])
         language=data.get("language","kotlin")
         if language not in ("cpp","kotlin"):
             raise ValueError("Unknown language")
         txt=(d/"statement.txt").read_text(encoding="utf-8")
-        if action in ("solve","prepare","repair") and not self.model:
+        if action in ("solve","prepare") and not self.model:
             raise ValueError("Set OPENAI_MODEL and OPENAI_API_KEY locally, then restart")
         if action=="solve":
             result=solve(txt,self.model,language)
@@ -126,6 +130,8 @@ class Workspace:
         count=number(data,"count",20,1,MAX_CASES)
         seed=number(data,"seed",42,0,2**53-201)
         attempts=number(data,"repairs",2,0,5)
+        if attempts and not self.model:
+            raise ValueError("Set OPENAI_MODEL or choose zero repairs for stress-only testing")
         for name in ("oracle.py","generator.py","validator.py","samples.json","statement.txt","problem.json"):
             (run/name).write_bytes((d/name).read_bytes())
         suite=build_suite(run,count,seed,timeout)
