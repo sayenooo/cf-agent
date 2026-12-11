@@ -5,7 +5,7 @@ const assets=["oracle","generator","validator"];
 function text(id,value){$(id).textContent=value}
 function notice(s){text("notice",s)}
 function sync(){
-  for(const id of ["load","manual","refreshTraining","refreshSessions"]) $(id).disabled=busy||!token;
+  for(const id of ["load","manual","refreshTraining","refreshSessions","refreshBench"]) $(id).disabled=busy||!token;
   for(const id of ["solve","prepare"]) $(id).disabled=busy||!loaded||!configured;
   $("test").disabled=busy||!loaded;
   $("saveDraft").disabled=busy||!loaded;
@@ -178,3 +178,38 @@ async function refreshLibrary(auto=false){
   if(auto&&out.active)await restoreSession(out.active,false)
 }
 $("refreshSessions").onclick=()=>refreshLibrary();
+
+let benchmarkReports=[];
+function pct(x){return typeof x==="number"?(100*x).toFixed(1)+"%":"—"}
+function pairedBars(parent,name,r){
+  const box=el("div",undefined,"topic-row");
+  box.append(el("strong",name),el("small",r.tasks+" tasks · "+r.candidates+" candidates"));
+  for(const [label,v] of [["Baseline",r.baseline_rate],["After repair",r.repaired_rate]]){
+    const row=el("div",undefined,"bench-bar"),bar=document.createElement("progress");
+    bar.max=1;bar.value=v||0;row.append(el("span",label),bar,el("span",pct(v)));box.append(row)
+  }
+  box.append(el("small","Gains "+r.gains+" · regressions "+r.regressions+" · "+(r.delta_pp===null?"—":r.delta_pp.toFixed(1)+" pp")));
+  parent.append(box)
+}
+function showBenchmark(index){
+  const report=benchmarkReports[index];if(!report)return;
+  const m=report.metrics,s=report.ablation,c=report.config;
+  text("benchNote",c.mode==="fixture"?"FIXTURE ONLY — scripted engineering check, not AI capability.": "LIVE MODEL — "+c.model+" · finite local tests.");
+  text("benchP1",pct(m.pass_at_1));text("benchPk",pct(m.pass_at_k)+" (k="+m.k+")");
+  text("benchFinal",pct(m.end_to_end_success));text("benchDelta",s.overall.delta_pp===null?"—":s.overall.delta_pp.toFixed(1)+" pp");
+  for(const id of ["benchPair","benchTopics","benchDifficulty","benchCost"])$(id).replaceChildren();
+  pairedBars($("benchPair"),"All candidates",s.overall);
+  for(const [k,v] of Object.entries(s.by_topic))pairedBars($("benchTopics"),k,v);
+  for(const [k,v] of Object.entries(s.by_difficulty))pairedBars($("benchDifficulty"),k,v);
+  line($("benchCost"),"Repair calls",String(s.overall.repair_calls),true);
+  line($("benchCost"),"Additional model latency",Math.round(s.overall.extra_model_ms)+" ms",true);
+  line($("benchCost"),"Additional reported tokens",s.overall.extra_tokens===null?"Unavailable":String(s.overall.extra_tokens),true);
+  line($("benchCost"),"End-to-end median",m.end_to_end_latency?Math.round(m.end_to_end_latency.median_ms)+" ms":"—",true)
+}
+$("refreshBench").onclick=async()=>{
+  const r=await call("benchmarks",{});if(!r)return;
+  benchmarkReports=r.reports;$("benchSelect").replaceChildren();
+  if(!r.reports.length){$("benchSelect").append(el("option","No completed reports"));text("benchNote","No completed benchmark reports under runs/benchmarks.");for(const id of ["benchP1","benchPk","benchFinal","benchDelta"])text(id,"—");for(const id of ["benchPair","benchTopics","benchDifficulty","benchCost"])$(id).replaceChildren();return}
+  r.reports.forEach((x,i)=>{const o=el("option",x.id+" · "+x.config.mode);o.value=i;$("benchSelect").append(o)});showBenchmark(0)
+};
+$("benchSelect").onchange=()=>showBenchmark(Number($("benchSelect").value));

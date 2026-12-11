@@ -12,6 +12,7 @@ from .core import parse_problem, require_practice, statement, solve
 from .repair import synthesize, revise, approve, verify_review, build_suite, repair_loop, write_json, read_json
 from .training import training_report
 from .storage import Store
+from .ablation import list_reports
 from .testing import check_samples, MAX_CASES, TestingError, CompilationError
 
 STATIC = Path(__file__).with_name("web")
@@ -87,6 +88,8 @@ class Workspace:
             self.lock.release()
 
     def perform(self, action, data):
+        if action=="benchmarks":
+            return {"reports":list_reports(self.root.parent/"benchmarks")}
         if action == "training":
             report=training_report(data.get("handle","dearsaya"),data.get("target"),data.get("topic",""))
             self.store.snapshot(report)
@@ -272,7 +275,7 @@ class Handler(BaseHTTPRequestHandler):
             size=int(self.headers.get("Content-Length","0"))
             if not 0<size<=LIMIT:
                 return self.reply(413,{"error":"Invalid request size"})
-            if self.path not in {"/api/"+a for a in ("load","solve","samples","prepare","review","repair","training","sessions","restore","save-draft","runs","execution")}:
+            if self.path not in {"/api/"+a for a in ("load","solve","samples","prepare","review","repair","training","sessions","restore","save-draft","runs","execution","benchmarks")}:
                 return self.reply(404,{"error":"Not found"})
             data=json.loads(self.rfile.read(size))
             result=self.server.workspace.dispatch(self.path[5:],data)

@@ -8,6 +8,7 @@ import statistics
 import time
 from pathlib import Path
 from .core import parse_problem, require_practice
+from .ablation import analyze
 from .testing import run_batch, compare, CompilationError, TestingError, MAX_CASES
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -157,10 +158,17 @@ def render(metrics,config):
            "", "| Metric | Value |","|---|---|"]
     for k,v in metrics.items():
         lines.append(f"| {k} | {json.dumps(v,ensure_ascii=False)} |")
-    lines.extend(["","## Limitations","The bundled three beginner tasks are a smoke benchmark, not a representative evaluation.",
+    lines.extend(["","## Limitations","The bundled v1 and v2 datasets are finite historical practice evaluations, not representative of all contest problems.",
                   "Public historical tasks may be present in model training data. Holdout means not supplied to the model or repair loop, not secret.",
                   "Local time includes Docker overhead. Tokens are null when no API usage exists. No contest submissions.",""])
     return "\n".join(lines)
+
+def render_study(study):
+    lines=["| Group | Tasks | Candidates | Baseline | Repaired | Delta (pp) | Gains | Regressions |","|---|---:|---:|---:|---:|---:|---:|---:|"]
+    for group,rows in (("Overall",{"all":study["overall"]}),("Topic",study["by_topic"]),("Difficulty",study["by_difficulty"])):
+        for name,r in rows.items():
+            lines.append(f"| {group}: {name} | {r['tasks']} | {r['candidates']} | {r['baseline_rate']:.1%} | {r['repaired_rate']:.1%} | {r['delta_pp']:+.1f} | {r['gains']} | {r['regressions']} |")
+    return "\n".join(lines)+"\n\n"+study["note"]+"\n"
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -203,8 +211,11 @@ def main():
         write(a.out/"incomplete.json",{"completed_trials":len(rows),"error_type":type(e).__name__})
         raise
     metrics=aggregate(rows,a.k,a.repairs)
+    study=analyze(rows,tasks)
+    write(a.out/"ablation.json",study)
+    write(a.out/"manifest.json",json.loads(raw))
     write(a.out/"metrics.json",metrics)
-    (a.out/"report.md").write_text(render(metrics,config),encoding="utf-8")
+    (a.out/"report.md").write_text(render(metrics,config)+"\n## Paired ablation\n\n"+render_study(study),encoding="utf-8")
     print(json.dumps(metrics,indent=2))
     return 0
 

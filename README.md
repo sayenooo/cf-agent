@@ -74,7 +74,7 @@ python -m cf_agent.repair run runs/4A-repair --practice --language kotlin --coun
 
 Prepare and model-based repair require OPENAI_API_KEY and OPENAI_MODEL. The repair budget is capped at five revisions. Each attempt preserves source, diagnostics, counterexamples and summary. Shrinking tries smaller valid inputs, recalculates the oracle answer, and rechecks the same failure class. Reduced inputs are added to regression tests. Infrastructure and oracle errors stop the loop. Compilation failures can trigger repair. The generated validator and oracle are fallible; human review is mandatory. No guarantee of minimality, global correctness or judge acceptance. Do not use on active or virtual contests.
 
-## Agent benchmark (v0.7)
+## Agent benchmark (v0.8)
 
 The bundled practice-v1 manifest contains three historical beginner problems (4A, 71A, 231A), paraphrased statements and disjoint development/holdout cases. Docker fixture mode exercises the evaluation pipeline without API credentials:
 
@@ -89,6 +89,17 @@ python -m cf_agent.benchmark --mode live --practice --language kotlin --n 5 --k 
 ```
 
 Each initial candidate is an independent request; repair decisions use only development failures. Holdout results are never sent to the model. Metrics use the combinatorial Pass@k estimator, initial compilation rate, conditional repair success, final holdout pass rate, latency and API-reported token counts. Missing usage is null; fixture scores are not AI performance. The report and individual trials are saved as JSON/Markdown, with the manifest hash and experiment settings. Infrastructure/model errors mark the experiment incomplete instead of silently counting as wrong answers. The output directory must not already exist. Public historical tasks may be memorized, local tests are finite, and three beginner tasks cannot support broad capability claims.
+
+### Extended evaluation and dashboard
+
+practice_v2.json contains 31 historical practice tasks across 12 curated algorithmic categories, with local foundation/intermediate difficulty labels (not Codeforces ratings). It contains authored finite tests, not judge tests. The three-task v1 remains the deterministic fixture. Run the extended model evaluation only after reviewing the manifest:
+
+```powershell
+python -m cf_agent.benchmark --manifest benchmarks/practice_v2.json --mode live --practice --language kotlin --n 2 --k 2 --repairs 1 --out runs/benchmarks/live-v2
+python -m cf_agent.benchmark --mode fixture --out runs/benchmarks/fixture-v1
+```
+
+The dashboard's Benchmark laboratory reads completed results from runs/benchmarks. It never triggers paid requests. Each run saves ablation.json and a manifest copy. Paired analysis compares initial holdout vs final holdout of identical candidates, reports gains/regressions, additional model calls/tokens/latency, and splits by topic and difficulty. This evaluates the repair policy with development feedback, not the marginal value of all agents or a randomized controlled experiment. Public tasks can be memorized.
 
 ## Scope and development
 
