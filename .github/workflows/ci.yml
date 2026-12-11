@@ -15,7 +15,7 @@ jobs:
       - run: node --check cf_agent/web/app.js
       - run: node tests/audit_dataset.cjs
   browser-smoke:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
