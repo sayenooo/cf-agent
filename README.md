@@ -16,7 +16,11 @@ CF-Agent combines algorithmic reasoning, isolated code testing, reviewed self-co
 
 **No live AI quality, latency or cost measurements are claimed.** See [evaluation report](benchmarks/REPORT_V2.md), [acceptance](docs/ACCEPTANCE.md) and current CI.
 
-## Windows quick start — no Docker required
+## One-click Windows setup — no Docker required
+
+Download [CF-Agent-Setup.cmd](https://raw.githubusercontent.com/sayenooo/cf-agent/main/CF-Agent-Setup.cmd) and double-click it. It checks Python, offers to install Python through winget if needed, checks the default WSL distribution and installs Python/C++ packages via apt if missing, downloads this repository into `%LOCALAPPDATA%\CF-Agent\app`, installs dependencies and opens the dashboard. Approve official installer prompts and enter the Ubuntu password if sudo asks. It creates a desktop shortcut for later launches; existing clones are not modified. No Docker or API credentials are installed. The WSL runner is for reviewed trusted code only. Kotlin remains an optional separate compiler.
+
+## Windows quick start — existing clone
 
 With Python 3 installed, run `start.cmd` (or `.\start.cmd` in PowerShell). It creates a local virtual environment, installs Python dependencies, prints environment diagnostics and opens the dashboard. Docker is optional for manual sample testing.
 
