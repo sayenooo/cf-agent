@@ -11,6 +11,7 @@ from pathlib import Path
 from .core import parse_problem, require_practice, statement, solve
 from .repair import synthesize, revise, approve, verify_review, build_suite, repair_loop, write_json, read_json
 from .training import training_report
+from .storage import Store
 from .testing import check_samples, MAX_CASES, TestingError, CompilationError
 
 STATIC = Path(__file__).with_name("web")
@@ -43,7 +44,12 @@ def samples_field(value):
 class Workspace:
     def __init__(self, root):
         self.root = Path(root)
+        self.store = Store(self.root)
         self.directory = None
+        active=self.store.active()
+        if active:
+            self.store.get(active)
+            self.directory=self.root/active
         self.lock = threading.Lock()
         self.language = "kotlin"
         self.model = os.getenv("OPENAI_MODEL", "")
@@ -63,13 +69,51 @@ class Workspace:
         if not self.lock.acquire(blocking=False):
             raise ValueError("Another operation is running")
         try:
-            return self.perform(action, data)
+            result=self.perform(action,data)
+            if action in ("solve","samples","repair"):
+                sid=self.current().name
+                language=data.get("language","kotlin")
+                source=result.get("code",data.get("code",""))
+                draft=self.store.get(sid)["draft"]
+                draft.update(language=language,code=source)
+                self.store.save(sid,draft)
+                self.store.record(sid,action,language,source,result)
+            return result
         finally:
             self.lock.release()
 
     def perform(self, action, data):
         if action == "training":
-            return training_report(data.get("handle","dearsaya"),data.get("target"),data.get("topic",""))
+            report=training_report(data.get("handle","dearsaya"),data.get("target"),data.get("topic",""))
+            self.store.snapshot(report)
+            return report
+        if action=="sessions":
+            return {"sessions":self.store.list(),"active":self.store.active(),"training":self.store.latest_snapshot()}
+        if action=="restore":
+            sid=data.get("id")
+            row=self.store.get(sid)
+            d=self.root/sid
+            if not d.is_dir():
+                raise ValueError("Workspace files missing")
+            self.store.select(sid)
+            self.directory=d
+            return self.restore_data(row)
+        if action in ("save-draft","runs","execution"):
+            d=self.current()
+            if data.get("workspace")!=d.name:
+                raise ValueError("Workspace changed or expired; reload this problem")
+            if action=="runs":
+                return {"runs":self.store.runs(d.name)}
+            if action=="execution":
+                return self.store.execution(d.name,number(data,"id",0,1,2**53-1))
+            draft={"code":text_field(data,"code",empty=True),"language":data.get("language","kotlin")}
+            if draft["language"] not in ("cpp","kotlin"):
+                raise ValueError("Unknown language")
+            draft.update({k:text_field(data,k,empty=True) for k in ASSETS})
+            for k,default,low,high in (("timeout",3,1,10),("count",20,1,MAX_CASES),("seed",42,0,2**53-201),("repairs",0,0,5)):
+                draft[k]=number(data,k,default,low,high)
+            self.store.save(d.name,draft)
+            return {"saved":True}
         if action == "load":
             url = text_field(data, "url", 2048)
             self.practice(data, url)
@@ -84,8 +128,9 @@ class Workspace:
             write_json(d/"problem.json", {"url":url})
             write_json(d/"samples.json",samples)
             (d/"statement.txt").write_text(txt,encoding="utf-8")
+            self.store.register(d.name,url)
             self.directory=d
-            return {"statement":txt,"samples":samples,"workspace":d.name}
+            return {"statement":txt,"samples":samples,"workspace":d.name,"url":url}
         d = self.current()
         if data.get("workspace") != d.name:
             raise ValueError("Workspace changed or expired; reload this problem")
@@ -102,6 +147,9 @@ class Workspace:
             return result
         if action=="prepare":
             assets=synthesize(self.model,txt)
+            draft=self.store.get(d.name)["draft"]
+            draft.update({k:assets[k] for k in ASSETS})
+            self.store.save(d.name,draft)
             return assets
         if action=="review":
             if data.get("reviewed") is not True:
@@ -110,6 +158,9 @@ class Workspace:
             for k,v in assets.items():
                 (d/(k+".py")).write_text(v,encoding="utf-8")
             approve(d)
+            draft=self.store.get(d.name)["draft"]
+            draft.update(assets)
+            self.store.save(d.name,draft)
             return {"reviewed":True}
         if action not in ("samples","repair"):
             raise ValueError("Unknown action")
@@ -148,6 +199,14 @@ class Workspace:
                 failures.append(dict(item,attempt=i))
         return {"status":result["status"],"summary":result,"history":history,
                 "code":(final/source.name).read_text(encoding="utf-8"),"counterexamples":failures[:30]}
+
+    def restore_data(self,row):
+        d=self.current()
+        draft=row["draft"]
+        # Never silently reuse approval after a restart.
+        return {"workspace":d.name,"url":row["url"],"draft":draft,
+                "statement":(d/"statement.txt").read_text(encoding="utf-8"),
+                "samples":read_json(d/"samples.json"),"runs":self.store.runs(d.name)}
 
 
 def evidence(folder):
@@ -200,7 +259,7 @@ class Handler(BaseHTTPRequestHandler):
             size=int(self.headers.get("Content-Length","0"))
             if not 0<size<=LIMIT:
                 return self.reply(413,{"error":"Invalid request size"})
-            if self.path not in {"/api/"+a for a in ("load","solve","samples","prepare","review","repair","training")}:
+            if self.path not in {"/api/"+a for a in ("load","solve","samples","prepare","review","repair","training","sessions","restore","save-draft","runs","execution")}:
                 return self.reply(404,{"error":"Not found"})
             data=json.loads(self.rfile.read(size))
             result=self.server.workspace.dispatch(self.path[5:],data)

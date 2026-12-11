@@ -2,7 +2,7 @@
 
 Independent competitive programming practice assistant. Local web dashboard and Python CLI for public Codeforces profile analytics, statement retrieval, AI candidate generation, and isolated C++, Kotlin and Python sample and differential checks.
 
-## Web dashboard (v0.5)
+## Web dashboard (v0.6)
 
 After cloning the repository and installing requirements, start the local server:
 
@@ -11,7 +11,7 @@ docker build -f Dockerfile.testing -t cf-agent-testing:0.2 .
 python -m cf_agent.dashboard
 ```
 
-Open http://127.0.0.1:8765 in your browser. Choose a completed Codeforces problem, confirm independent practice, and load its statement and official samples. If fetching the statement fails, use the manual fallback with official samples. Contest verification still uses the public API. Paste your own source or generate it with configured OpenAI credentials. Run official sample checks, then generate or paste test assets, review them, and run differential tests with bounded repair. Each execution is archived in runs/web. The current workspace is in memory; restarting or refreshing the browser requires loading a new workspace. OpenAI credentials remain in the local environment, not the browser. Manual load, sample checks and reviewed stress tests with zero repairs work without OpenAI credentials; generation and model-based repair require them. Never expose this local server via a public tunnel or reverse proxy. No automatic submission.
+Open http://127.0.0.1:8765 in your browser. Choose a completed Codeforces problem, confirm independent practice, and load its statement and official samples. If fetching the statement fails, use the manual fallback with official samples. Contest verification still uses the public API. Paste your own source or generate it with configured OpenAI credentials. Run official sample checks, then generate or paste test assets, review them, and run differential tests with bounded repair. Each execution is archived in runs/web. SQLite stores session IDs, saved drafts, execution results and training snapshots. Use Save workspace before closing or refreshing the page; successful solver/test/repair runs also save source. Resume a session from the library. Existing pre-v0.6 artifact directories remain untouched and are not automatically imported. Restoring a session does not restore contest confirmation or oracle approval. OpenAI credentials remain in the local environment, not the browser. Manual load, sample checks and reviewed stress tests with zero repairs work without OpenAI credentials; generation and model-based repair require them. Never expose this local server via a public tunnel or reverse proxy. No automatic submission.
 
 ## Personal training dashboard
 
@@ -78,6 +78,6 @@ Prepare and model-based repair require OPENAI_API_KEY and OPENAI_MODEL. The repa
 
 Independent practice only, never during active or virtual competitions. Explicit confirmation and a finished contest verified through public API are required. No automatic submission.
 
-Run `python -m unittest discover -s tests -v`. v0.2 Docker integration passed. v0.3 adds reviewed oracle synthesis and bounded repair; live model integration remains unverified. Roadmap: live model integration evaluation, browser end-to-end verification and persistent workspace navigation. CI includes Docker smoke tests; live Codeforces/OpenAI checks are separate.
+Run `python -m unittest discover -s tests -v`. v0.2 Docker integration passed. v0.3 adds reviewed oracle synthesis and bounded repair; live model integration remains unverified. Roadmap: live model integration evaluation, browser end-to-end verification and persistent workspace integration checks. CI includes Docker smoke tests; live Codeforces/OpenAI checks are separate.
 
 [Codeforces API](https://codeforces.com/apiHelp) · [OpenAI API](https://developers.openai.com/api/reference/)
